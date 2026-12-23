@@ -25,7 +25,7 @@ import { Lesson, Stage, UserProgress, VocabItem } from '../../core/types/curricu
 import { speakChinese } from '../../core/utils/speech';
 import { getDueSrsVocabIds } from '../../core/utils/srs';
 
-export type AppTab = 'home' | 'learn' | 'review' | 'hanzi' | 'profile';
+export type AppTab = 'home' | 'learn' | 'review' | 'hanzi' | 'awards' | 'profile';
 
 interface HomeViewProps {
   authUser: AuthUserMeta | null;
@@ -353,8 +353,12 @@ export const HomeView: React.FC<HomeViewProps> = ({
             </div>
           </div>
 
-          {/* Quick stage progress + XP Rank */}
-          <div className="rounded-2xl bg-[#FAF6F0] px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+          {/* Quick stage progress + XP Rank (links to Awards) */}
+          <button
+            type="button"
+            onClick={() => onNavigate('awards')}
+            className="w-full rounded-2xl bg-[#FAF6F0] hover:bg-[#F3ECE0] px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-left transition"
+          >
             <div className="flex items-center gap-2">
               <span
                 className={`text-[10px] font-extrabold px-2 py-0.5 rounded-full ${rankInfo.currentRank.badgeColor}`}
@@ -363,12 +367,12 @@ export const HomeView: React.FC<HomeViewProps> = ({
               </span>
               <span className="font-extrabold text-[#1E1B18]">{rankInfo.currentRank.title}</span>
             </div>
-            <span className="font-bold text-[#6B6259]">
+            <span className="font-bold text-[#FF5A36]">
               {rankInfo.nextRank
-                ? `Còn ${rankInfo.xpToNext} XP lên ${rankInfo.nextRank.title}`
-                : 'Đã đạt cấp cao nhất!'}
+                ? `Còn ${rankInfo.xpToNext} XP lên cấp →`
+                : 'Xem Thành tích & Xếp hạng →'}
             </span>
-          </div>
+          </button>
 
           <div className="flex items-center justify-between pt-1 text-xs text-[#6B6259]">
             <span className="inline-flex items-center gap-1.5 font-semibold">

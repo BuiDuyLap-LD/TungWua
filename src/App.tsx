@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { User } from '@supabase/supabase-js';
-import { BookOpen, Brain, Flame, Home, Map, PenTool, Sparkles, User as UserIcon } from 'lucide-react';
+import { BookOpen, Brain, Flame, Home, Map, PenTool, Sparkles, Trophy, User as UserIcon } from 'lucide-react';
 import { LESSONS, STAGES, VOCAB_BANK } from './core/data/curriculum';
 import { isSupabaseConfigured, supabase } from './core/api/supabase';
 import {
@@ -18,6 +18,7 @@ import { OnboardingModal } from './features/profile/OnboardingModal';
 import { ToneGuideModal } from './features/learning/ToneGuideModal';
 import { SrsReviewView } from './features/review/SrsReviewView';
 import { HanziLabView } from './features/hanzi/HanziLabView';
+import { AwardsView } from './features/awards/AwardsView';
 import { ProfileView } from './features/profile/ProfileView';
 import { HskLevel, LearningGoalId, Lesson, Stage, UserProgress, VocabItem } from './core/types/curriculum';
 import {
@@ -224,6 +225,7 @@ export function App() {
     { id: 'learn', label: 'Lộ trình', icon: Map },
     { id: 'review', label: 'Ôn tập', icon: Brain, badge: dueCount > 0 ? dueCount : undefined },
     { id: 'hanzi', label: 'Luyện viết', icon: PenTool },
+    { id: 'awards', label: 'Thành tích', icon: Trophy },
     { id: 'profile', label: 'Hồ sơ', icon: UserIcon }
   ];
 
@@ -339,9 +341,16 @@ export function App() {
           />
         )}
         {activeTab === 'hanzi' && <HanziLabView vocabBank={vocabBank} />}
+        {activeTab === 'awards' && (
+          <AwardsView
+            totalLessons={lessons.length}
+            authUser={authUser}
+            progress={progress}
+            onUpdateSettings={(patch) => setProgress((prev) => ({ ...prev, ...patch }))}
+          />
+        )}
         {activeTab === 'profile' && (
           <ProfileView
-            totalLessons={lessons.length}
             dataSource={dataSource}
             authUser={authUser}
             progress={progress}
@@ -364,7 +373,7 @@ export function App() {
               key={item.id}
               type="button"
               onClick={() => setActiveTab(item.id)}
-              className={`relative min-h-[48px] min-w-[56px] flex flex-col items-center justify-center gap-0.5 px-2.5 py-1.5 rounded-2xl transition ${
+              className={`relative flex-1 min-h-[48px] flex flex-col items-center justify-center gap-0.5 px-1 py-1.5 rounded-2xl transition ${
                 active
                   ? 'bg-[#FF5A36]/12 text-[#FF5A36]'
                   : 'text-[#6B6259] hover:bg-[#FAF6F0]'
