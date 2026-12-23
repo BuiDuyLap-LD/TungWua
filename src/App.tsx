@@ -352,7 +352,10 @@ export function App() {
       </main>
 
       {/* Mobile Bottom Tab Bar */}
-      <nav className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-[#EFE9E0] px-2 py-1.5 flex items-center justify-around">
+      <nav
+        aria-label="Điều hướng chính"
+        className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-[#EFE9E0] px-2 py-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))] flex items-center justify-around gap-1"
+      >
         {navItems.map((item) => {
           const Icon = item.icon;
           const active = activeTab === item.id;
@@ -361,14 +364,16 @@ export function App() {
               key={item.id}
               type="button"
               onClick={() => setActiveTab(item.id)}
-              className={`relative flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-2xl transition ${
-                active ? 'text-[#FF5A36]' : 'text-[#7A7066]'
+              className={`relative min-h-[48px] min-w-[56px] flex flex-col items-center justify-center gap-0.5 px-2.5 py-1.5 rounded-2xl transition ${
+                active
+                  ? 'bg-[#FF5A36]/12 text-[#FF5A36]'
+                  : 'text-[#6B6259] hover:bg-[#FAF6F0]'
               }`}
             >
-              <Icon className="w-5 h-5" />
+              <Icon className="w-5 h-5" aria-hidden="true" />
               <span className="text-[10px] font-bold">{item.label}</span>
               {item.badge && (
-                <span className="absolute top-1 right-2 px-1.5 rounded-full bg-[#FF5A36] text-white text-[9px] font-bold">
+                <span className="absolute top-1 right-1.5 px-1.5 rounded-full bg-[#FF5A36] text-white text-[9px] font-bold">
                   {item.badge}
                 </span>
               )}

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { ArrowRight, Flame, Sparkles, Target } from 'lucide-react';
+import { GoalIcon } from '../../core/components/GoalIcon';
 import { getHskTrack, HSK_TRACKS, LEARNING_GOALS } from '../../core/data/hskTracks';
 import { HskLevel, LearningGoalId } from '../../core/types/curriculum';
 
@@ -103,7 +104,9 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({ onComplete }) 
                       : 'border-[#EFE9E0] bg-white hover:border-[#D4C8B8]'
                   }`}
                 >
-                  <span className="text-xl leading-none mt-0.5">{g.icon}</span>
+                  <span className="w-8 h-8 rounded-xl bg-[#0F9D7A]/12 text-[#0F9D7A] flex items-center justify-center shrink-0">
+                    <GoalIcon goalId={g.id} className="w-4 h-4" />
+                  </span>
                   <div>
                     <div className="text-xs font-extrabold text-[#1E1B18]">{g.label}</div>
                     <div className="text-[11px] text-[#6E655C]">{g.description}</div>
@@ -153,7 +156,7 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({ onComplete }) 
         <button
           type="button"
           onClick={() => onComplete(hskLevel, learningGoal, goalMinutes, showPinyin)}
-          className="mt-5 w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-[#FF6B4A] to-[#E63E21] text-white font-bold text-sm shadow-lg shadow-[#FF5A36]/25 hover:brightness-105 active:scale-[0.99] transition flex items-center justify-center gap-2"
+          className="mt-5 w-full min-h-[48px] py-3.5 px-5 rounded-2xl bg-gradient-to-r from-[#FF6B4A] to-[#E63E21] text-white font-bold text-sm shadow-lg shadow-[#FF5A36]/25 tactile-btn-primary hover:brightness-105 flex items-center justify-center gap-2"
         >
           Lưu lộ trình &amp; Bắt đầu học
           <ArrowRight className="w-4 h-4" />

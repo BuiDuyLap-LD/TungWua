@@ -144,7 +144,7 @@ export const LessonEngine: React.FC<LessonEngineProps> = ({
         <button
           type="button"
           onClick={onClose}
-          className="p-2 rounded-xl hover:bg-[#FAF6F0] text-[#5C534A] transition"
+          className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl hover:bg-[#FAF6F0] text-[#5C534A] transition"
           aria-label="Thoát bài học"
         >
           <X className="w-5 h-5" />
@@ -205,19 +205,20 @@ export const LessonEngine: React.FC<LessonEngineProps> = ({
                         <span className="text-[11px] font-bold text-[#7A7066]">
                           {line.speakerName}
                         </span>
-                        <div className="flex items-center gap-1">
+                        <div className="flex items-center gap-2">
                           <button
                             type="button"
                             onClick={() => speakChinese(line.hanzi, 0.85)}
-                            className="p-1.5 rounded-lg bg-[#FAF6F0] hover:bg-[#FF5A36]/15 text-[#FF5A36] transition"
+                            className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-xl bg-[#FAF6F0] hover:bg-[#FF5A36]/15 text-[#FF5A36] transition"
                             title="Nghe tốc độ thường"
+                            aria-label="Nghe câu thoại"
                           >
                             <Volume2 className="w-4 h-4" />
                           </button>
                           <button
                             type="button"
                             onClick={() => speakChinese(line.hanzi, 0.58)}
-                            className="px-2 py-1 rounded-lg bg-[#FAF6F0] hover:bg-[#FF5A36]/15 text-[10px] font-bold text-[#5C534A] transition"
+                            className="min-h-[40px] px-2.5 rounded-xl bg-[#FAF6F0] hover:bg-[#FF5A36]/15 text-[11px] font-bold text-[#5C534A] transition"
                             title="Nghe chậm"
                           >
                             0.6x
@@ -684,7 +685,7 @@ export const LessonEngine: React.FC<LessonEngineProps> = ({
               <button
                 type="button"
                 onClick={() => setStep(1)}
-                className="w-full sm:w-auto px-6 py-3 rounded-2xl bg-[#FF5A36] hover:bg-[#E64926] text-white font-bold text-sm flex items-center justify-center gap-2 transition"
+                className="w-full sm:w-auto min-h-[48px] px-6 py-3 rounded-2xl bg-[#FF5A36] hover:bg-[#E64926] text-white font-bold text-sm tactile-btn-primary flex items-center justify-center gap-2"
               >
                 Học từ vựng ({vocabList.length} từ)
                 <ArrowRight className="w-4 h-4" />
@@ -756,7 +757,7 @@ export const LessonEngine: React.FC<LessonEngineProps> = ({
                       : !selectedOption
                   }
                   onClick={handleCheckQuiz}
-                  className="w-full sm:w-auto px-6 py-3 rounded-2xl bg-[#0F9D7A] disabled:bg-[#D6CFC5] text-white font-bold text-sm transition"
+                  className="w-full sm:w-auto min-h-[48px] px-6 py-3 rounded-2xl bg-[#0F9D7A] disabled:bg-[#D6CFC5] text-white font-bold text-sm tactile-btn-teal disabled:border-b-0"
                 >
                   Kiểm tra đáp án
                 </button>
@@ -764,7 +765,7 @@ export const LessonEngine: React.FC<LessonEngineProps> = ({
                 <button
                   type="button"
                   onClick={handleNextQuiz}
-                  className="w-full sm:w-auto px-6 py-3 rounded-2xl bg-[#FF5A36] hover:bg-[#E64926] text-white font-bold text-sm flex items-center justify-center gap-2 transition"
+                  className="w-full sm:w-auto min-h-[48px] px-6 py-3 rounded-2xl bg-[#FF5A36] hover:bg-[#E64926] text-white font-bold text-sm tactile-btn-primary flex items-center justify-center gap-2"
                 >
                   {quizIdx + 1 < allQuizzes.length ? 'Câu tiếp theo' : 'Sang Luyện nói'}
                   <ArrowRight className="w-4 h-4" />

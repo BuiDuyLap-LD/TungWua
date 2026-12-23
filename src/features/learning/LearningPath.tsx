@@ -1,5 +1,6 @@
 import React from 'react';
 import { BookOpen, CheckCircle2, Clock, Lock, Play, Sparkles, Target, Volume2 } from 'lucide-react';
+import { GoalIcon } from '../../core/components/GoalIcon';
 import { getHskTrack, getLearningGoal } from '../../core/data/hskTracks';
 import { Lesson, Stage, UserProgress } from '../../core/types/curriculum';
 
@@ -61,21 +62,21 @@ export const LearningPath: React.FC<LearningPathProps> = ({
             </h2>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2.5">
             <button
               type="button"
               onClick={onOpenToneGuide}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#FAF6F0] hover:bg-[#F1E9DD] text-[#5C534A] text-xs font-bold transition"
+              className="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#FAF6F0] hover:bg-[#F1E9DD] text-[#5C534A] text-xs font-bold transition"
             >
-              <Volume2 className="w-4 h-4 text-[#FF5A36]" />
+              <Volume2 className="w-4 h-4 text-[#FF5A36]" aria-hidden="true" />
               4 Thanh điệu
             </button>
             <button
               type="button"
               onClick={() => onStartLesson(nextLesson)}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-[#FF6B4A] to-[#E63E21] text-white text-xs font-bold shadow-md shadow-[#FF5A36]/20 hover:brightness-105 transition"
+              className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-[#FF6B4A] to-[#E63E21] text-white text-xs font-bold shadow-md shadow-[#FF5A36]/20 tactile-btn-primary hover:brightness-105"
             >
-              <Play className="w-3.5 h-3.5 fill-current" />
+              <Play className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
               Học ngay
             </button>
           </div>
@@ -92,10 +93,13 @@ export const LearningPath: React.FC<LearningPathProps> = ({
       {/* HSK Track Focus Banner */}
       <div className="rounded-2xl bg-[#FAF6F0] border border-[#EFE9E0] px-4 py-3 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2 text-xs">
-          <Target className="w-4 h-4 text-[#FF5A36] shrink-0" />
-          <span>
-            Đang ưu tiên lộ trình <strong>{hskTrack.name}</strong> ({hskTrack.vocabTarget}) •{' '}
-            {goalInfo.icon} <strong>{goalInfo.label}</strong>
+          <Target className="w-4 h-4 text-[#FF5A36] shrink-0" aria-hidden="true" />
+          <span className="inline-flex flex-wrap items-center gap-1.5">
+            Đang ưu tiên lộ trình <strong>{hskTrack.name}</strong> ({hskTrack.vocabTarget}) •
+            <span className="inline-flex items-center gap-1 font-bold text-[#0F9D7A]">
+              <GoalIcon goalId={goalInfo.id} className="w-3.5 h-3.5" />
+              {goalInfo.label}
+            </span>
           </span>
         </div>
         {!hskTrack.isContentReady && (
@@ -152,14 +156,14 @@ export const LearningPath: React.FC<LearningPathProps> = ({
                       type="button"
                       onClick={() => unlocked && onStartLesson(lesson)}
                       disabled={!unlocked}
-                      className={`group relative text-left rounded-2xl p-4 border-2 transition-all ${
+                      className={`group relative text-left rounded-2xl p-4 tactile-card ${
                         completed
-                          ? 'bg-white border-[#0F9D7A]/35 hover:border-[#0F9D7A] shadow-xs'
+                          ? 'bg-white border-[#0F9D7A]/40 hover:border-[#0F9D7A] shadow-xs'
                           : isCurrent
                           ? 'bg-white border-[#FF5A36] shadow-md shadow-[#FF5A36]/10'
                           : unlocked
                           ? 'bg-white border-[#EFE9E0] hover:border-[#D4C8B8]'
-                          : 'bg-[#FAF6F0]/80 border-[#EFE9E0] opacity-70 cursor-not-allowed'
+                          : 'bg-[#FAF6F0]/80 border-[#EFE9E0] opacity-70'
                       }`}
                     >
                       <div className="flex items-start gap-3.5">

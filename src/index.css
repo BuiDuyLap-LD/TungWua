@@ -8,8 +8,55 @@
     -webkit-tap-highlight-color: transparent;
   }
 
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [role="button"][aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid #FF5A36;
+    outline-offset: 2px;
+  }
+
   .font-hanzi {
     font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  }
+}
+
+@layer components {
+  .tactile-card {
+    border-width: 2px;
+    border-bottom-width: 4px;
+    transition: transform 180ms ease-out, border-color 180ms ease-out, box-shadow 180ms ease-out;
+  }
+
+  .tactile-card:active:not(:disabled) {
+    transform: translateY(2px);
+  }
+
+  .tactile-btn-primary {
+    border-bottom: 4px solid #C83214;
+    transition: transform 160ms ease-out, filter 160ms ease-out;
+  }
+
+  .tactile-btn-primary:active:not(:disabled) {
+    transform: translateY(2px);
+    border-bottom-width: 2px;
+  }
+
+  .tactile-btn-teal {
+    border-bottom: 4px solid #0A7B5F;
+    transition: transform 160ms ease-out, filter 160ms ease-out;
+  }
+
+  .tactile-btn-teal:active:not(:disabled) {
+    transform: translateY(2px);
+    border-bottom-width: 2px;
   }
 }
 
@@ -19,7 +66,7 @@
 }
 
 @keyframes popIn {
-  0% { opacity: 0; transform: scale(0.92) translateY(8px); }
+  0% { opacity: 0; transform: scale(0.94) translateY(8px); }
   100% { opacity: 1; transform: scale(1) translateY(0); }
 }
 
@@ -28,10 +75,21 @@
 }
 
 .animate-pop {
-  animation: popIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: popIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* Custom scrollbar for clean mobile/desktop feel */
+@media (prefers-reduced-motion: reduce) {
+  .animate-float,
+  .animate-pop,
+  .animate-pulse {
+    animation: none !important;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -40,6 +98,6 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(30, 27, 24, 0.14);
+  background: rgba(30, 27, 24, 0.16);
   border-radius: 9999px;
 }

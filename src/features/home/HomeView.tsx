@@ -4,7 +4,6 @@ import {
   Award,
   BookOpen,
   Brain,
-  CheckCircle2,
   Compass,
   Flame,
   Layers,
@@ -19,6 +18,7 @@ import {
   Volume2
 } from 'lucide-react';
 import { AuthUserMeta } from '../../core/api/dataService';
+import { GoalIcon } from '../../core/components/GoalIcon';
 import { getHskTrack, getLearningGoal } from '../../core/data/hskTracks';
 import { Lesson, Stage, UserProgress, VocabItem } from '../../core/types/curriculum';
 import { speakChinese } from '../../core/utils/speech';
@@ -68,38 +68,42 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
   return (
     <div className="space-y-6 pb-8 animate-pop">
-      {/* 1. Hero Welcome & Quick Resume */}
-      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#FF6B4A] via-[#FF5A36] to-[#E63E21] text-white p-5 sm:p-7 shadow-lg shadow-[#FF5A36]/20">
+      {/* 1. Action-First Hero Card */}
+      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#FF6B4A] via-[#FF5A36] to-[#E63E21] text-white p-5 sm:p-7 shadow-lg shadow-[#FF5A36]/20 border-b-4 border-[#C83214]">
         <div className="absolute -right-10 -top-10 w-44 h-44 rounded-full bg-white/10 blur-2xl pointer-events-none" />
         <div className="absolute right-6 bottom-2 font-hanzi text-8xl font-black text-white/10 select-none pointer-events-none">
           汉
         </div>
 
         <div className="relative flex flex-col md:flex-row md:items-center justify-between gap-5">
-          <div className="space-y-2 max-w-xl">
+          <div className="space-y-2.5 max-w-xl">
             <div className="inline-flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/18 text-[11px] font-bold backdrop-blur-xs">
-                <Sparkles className="w-3.5 h-3.5" />
-                HánNgữGo • Mục tiêu {hskTrack.name}
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 text-[11px] font-bold backdrop-blur-xs">
+                <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+                Mục tiêu {hskTrack.name}
               </span>
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/15 text-[11px] font-bold">
-                {goalInfo.icon} {goalInfo.label}
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/18 text-[11px] font-bold">
+                <GoalIcon goalId={goalInfo.id} className="w-3.5 h-3.5" />
+                {goalInfo.label}
               </span>
             </div>
+
             <h1 className="text-2xl sm:text-3xl font-black tracking-tight">
               Chào {firstName}, hôm nay học 4 phút nhé!
             </h1>
-            <p className="text-xs sm:text-sm text-white/90 leading-relaxed">
-              {goalInfo.motivation} Trọng tâm {hskTrack.name}: {hskTrack.outcome}
+            <p className="text-xs sm:text-sm text-white/95 leading-relaxed">
+              {goalInfo.motivation}
             </p>
 
             {/* Daily goal bar */}
-            <div className="pt-2 max-w-sm">
-              <div className="flex items-center justify-between text-[11px] font-bold mb-1 text-white/90">
-                <span>Mục tiêu hôm nay: {progress.todayMinutes}/{progress.dailyGoalMinutes} phút</span>
+            <div className="pt-1.5 max-w-sm">
+              <div className="flex items-center justify-between text-xs font-bold mb-1.5 text-white/95">
+                <span>
+                  Mục tiêu ngày: {progress.todayMinutes}/{progress.dailyGoalMinutes} phút
+                </span>
                 <span>{goalPct}%</span>
               </div>
-              <div className="w-full h-2 rounded-full bg-black/20 overflow-hidden">
+              <div className="w-full h-2.5 rounded-full bg-black/20 overflow-hidden">
                 <div
                   className="h-full rounded-full bg-[#FFB800] transition-all duration-500"
                   style={{ width: `${goalPct}%` }}
@@ -113,106 +117,72 @@ export const HomeView: React.FC<HomeViewProps> = ({
               <button
                 type="button"
                 onClick={() => onStartLesson(nextLesson)}
-                className="px-5 py-3.5 rounded-2xl bg-white text-[#E63E21] hover:bg-[#FFFDF9] font-extrabold text-sm shadow-md flex items-center justify-center gap-2 transition active:scale-[0.99]"
+                className="min-h-[48px] px-5 py-3.5 rounded-2xl bg-white text-[#E63E21] hover:bg-[#FFFDF9] font-extrabold text-sm shadow-md border-b-4 border-[#F1D5CE] active:translate-y-0.5 flex items-center justify-center gap-2 transition"
               >
-                <Play className="w-4 h-4 fill-current" />
+                <Play className="w-4 h-4 fill-current" aria-hidden="true" />
                 {completedCount === 0
                   ? `Bắt đầu Bài ${nextLesson.order}`
-                  : `Tiếp tục: Bài ${nextLesson.order}`}
+                  : `Học tiếp Bài ${nextLesson.order}`}
               </button>
             )}
             <button
               type="button"
               onClick={onOpenToneGuide}
-              className="px-4 py-2.5 rounded-2xl bg-white/18 hover:bg-white/25 text-white font-bold text-xs flex items-center justify-center gap-2 backdrop-blur-xs transition"
+              className="min-h-[44px] px-4 py-2.5 rounded-2xl bg-white/18 hover:bg-white/25 text-white font-bold text-xs flex items-center justify-center gap-2 backdrop-blur-xs transition"
             >
-              <Volume2 className="w-4 h-4" />
+              <Volume2 className="w-4 h-4" aria-hidden="true" />
               Bảng 4 Thanh điệu
             </button>
           </div>
         </div>
       </section>
 
-      {/* HSK Milestones Motivation Strip */}
-      <section className="rounded-3xl bg-white border border-[#EFE9E0] p-4 sm:p-5 shadow-xs">
-        <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <div className="flex items-center gap-2">
-            <Target className="w-4 h-4 text-[#FF5A36]" />
-            <h2 className="text-sm font-extrabold text-[#1E1B18]">
-              Cột mốc chinh phục {hskTrack.name} ({hskTrack.vocabTarget})
-            </h2>
-          </div>
-          <button
-            type="button"
-            onClick={() => onNavigate('profile')}
-            className="text-xs font-bold text-[#FF5A36] hover:underline"
-          >
-            Đổi cấp HSK / Mục tiêu
-          </button>
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-          {hskTrack.milestones.map((m, idx) => (
-            <div
-              key={idx}
-              className="rounded-2xl bg-[#FAF6F0] px-3.5 py-2.5 flex items-center gap-2.5 text-xs font-semibold text-[#1E1B18]"
-            >
-              <span className="w-6 h-6 rounded-full bg-[#FF5A36]/15 text-[#FF5A36] font-black text-[11px] flex items-center justify-center shrink-0">
-                {idx + 1}
-              </span>
-              <span>{m}</span>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* 2. Quick Navigation Hub (Links to all sections) */}
+      {/* 2. Tactile Bento Navigation Hub */}
       <section className="space-y-3">
         <div className="flex items-center justify-between">
           <h2 className="text-base sm:text-lg font-extrabold text-[#1E1B18] flex items-center gap-2">
-            <Compass className="w-5 h-5 text-[#FF5A36]" />
+            <Compass className="w-5 h-5 text-[#FF5A36]" aria-hidden="true" />
             Khu vực học tập
           </h2>
-          <span className="text-xs font-semibold text-[#6E655C]">Chọn tính năng bạn muốn mở</span>
+          <span className="text-xs font-semibold text-[#6B6259]">Chạm để mở nhanh</span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          {/* Card: Lộ trình */}
           <button
             type="button"
             onClick={() => onNavigate('learn')}
-            className="group text-left rounded-3xl bg-white border-2 border-[#EFE9E0] hover:border-[#FF5A36] p-4 shadow-xs transition flex flex-col justify-between gap-4"
+            className="group text-left rounded-3xl bg-white border-[#EFE9E0] hover:border-[#FF5A36] p-4 shadow-xs tactile-card flex flex-col justify-between gap-4 min-h-[132px]"
           >
-            <div className="flex items-start justify-between">
+            <div className="flex items-start justify-between gap-2">
               <div className="w-11 h-11 rounded-2xl bg-[#FF5A36]/12 text-[#FF5A36] flex items-center justify-center">
-                <Map className="w-5 h-5" />
+                <Map className="w-5 h-5" aria-hidden="true" />
               </div>
-              <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#FAF6F0] text-[#5C534A]">
+              <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#FAF6F0] text-[#5C534A]">
                 {completedCount}/{lessons.length} bài
               </span>
             </div>
             <div>
               <h3 className="font-extrabold text-base text-[#1E1B18] group-hover:text-[#FF5A36] transition flex items-center justify-between">
                 Lộ trình học
-                <ArrowRight className="w-4 h-4 opacity-60 group-hover:translate-x-0.5 transition" />
+                <ArrowRight className="w-4 h-4 opacity-70 group-hover:translate-x-0.5 transition" aria-hidden="true" />
               </h3>
-              <p className="text-xs text-[#6E655C] mt-1">
-                {stages.length} chặng từ Pinyin đến giao tiếp đời sống
+              <p className="text-xs text-[#6B6259] mt-1">
+                {stages.length} chặng giao tiếp thực tế
               </p>
             </div>
           </button>
 
-          {/* Card: Ôn tập SRS */}
           <button
             type="button"
             onClick={() => onNavigate('review')}
-            className="group text-left rounded-3xl bg-white border-2 border-[#EFE9E0] hover:border-[#0F9D7A] p-4 shadow-xs transition flex flex-col justify-between gap-4"
+            className="group text-left rounded-3xl bg-white border-[#EFE9E0] hover:border-[#0F9D7A] p-4 shadow-xs tactile-card flex flex-col justify-between gap-4 min-h-[132px]"
           >
-            <div className="flex items-start justify-between">
+            <div className="flex items-start justify-between gap-2">
               <div className="w-11 h-11 rounded-2xl bg-[#0F9D7A]/12 text-[#0F9D7A] flex items-center justify-center">
-                <Brain className="w-5 h-5" />
+                <Brain className="w-5 h-5" aria-hidden="true" />
               </div>
               <span
-                className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full ${
+                className={`text-[11px] font-bold px-2.5 py-1 rounded-full ${
                   dueCount > 0
                     ? 'bg-[#FF5A36] text-white'
                     : 'bg-[#0F9D7A]/12 text-[#0F9D7A]'
@@ -223,83 +193,81 @@ export const HomeView: React.FC<HomeViewProps> = ({
             </div>
             <div>
               <h3 className="font-extrabold text-base text-[#1E1B18] group-hover:text-[#0F9D7A] transition flex items-center justify-between">
-                Ôn tập SRS
-                <ArrowRight className="w-4 h-4 opacity-60 group-hover:translate-x-0.5 transition" />
+                Ôn tập &amp; Game 60s
+                <ArrowRight className="w-4 h-4 opacity-70 group-hover:translate-x-0.5 transition" aria-hidden="true" />
               </h3>
-              <p className="text-xs text-[#6E655C] mt-1">
-                Flashcard thông minh nhắc ôn đúng lúc sắp quên
+              <p className="text-xs text-[#6B6259] mt-1">
+                Flashcard SRS &amp; ghép cặp phản xạ
               </p>
             </div>
           </button>
 
-          {/* Card: Luyện viết */}
           <button
             type="button"
             onClick={() => onNavigate('hanzi')}
-            className="group text-left rounded-3xl bg-white border-2 border-[#EFE9E0] hover:border-[#7C3AED] p-4 shadow-xs transition flex flex-col justify-between gap-4"
+            className="group text-left rounded-3xl bg-white border-[#EFE9E0] hover:border-[#7C3AED] p-4 shadow-xs tactile-card flex flex-col justify-between gap-4 min-h-[132px]"
           >
-            <div className="flex items-start justify-between">
+            <div className="flex items-start justify-between gap-2">
               <div className="w-11 h-11 rounded-2xl bg-[#7C3AED]/12 text-[#7C3AED] flex items-center justify-center">
-                <PenTool className="w-5 h-5" />
+                <PenTool className="w-5 h-5" aria-hidden="true" />
               </div>
-              <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#FAF6F0] text-[#5C534A]">
+              <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#FAF6F0] text-[#5C534A]">
                 {vocabList.length} từ mẫu
               </span>
             </div>
             <div>
               <h3 className="font-extrabold text-base text-[#1E1B18] group-hover:text-[#7C3AED] transition flex items-center justify-between">
                 Luyện viết Hán tự
-                <ArrowRight className="w-4 h-4 opacity-60 group-hover:translate-x-0.5 transition" />
+                <ArrowRight className="w-4 h-4 opacity-70 group-hover:translate-x-0.5 transition" aria-hidden="true" />
               </h3>
-              <p className="text-xs text-[#6E655C] mt-1">
-                Tập viết trên ô Mễ tự cách &amp; xem chiết tự bộ thủ
+              <p className="text-xs text-[#6B6259] mt-1">
+                Thứ tự nét động &amp; chiết tự bộ thủ
               </p>
             </div>
           </button>
 
-          {/* Card: Hồ sơ */}
           <button
             type="button"
             onClick={() => onNavigate('profile')}
-            className="group text-left rounded-3xl bg-white border-2 border-[#EFE9E0] hover:border-[#D97706] p-4 shadow-xs transition flex flex-col justify-between gap-4"
+            className="group text-left rounded-3xl bg-white border-[#EFE9E0] hover:border-[#D97706] p-4 shadow-xs tactile-card flex flex-col justify-between gap-4 min-h-[132px]"
           >
-            <div className="flex items-start justify-between">
+            <div className="flex items-start justify-between gap-2">
               <div className="w-11 h-11 rounded-2xl bg-[#FFB800]/18 text-[#B45309] flex items-center justify-center">
-                <UserIcon className="w-5 h-5" />
+                <UserIcon className="w-5 h-5" aria-hidden="true" />
               </div>
-              <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#FFB800]/15 text-[#B45309]">
+              <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#FFB800]/15 text-[#92400E]">
                 {progress.xp} XP
               </span>
             </div>
             <div>
               <h3 className="font-extrabold text-base text-[#1E1B18] group-hover:text-[#D97706] transition flex items-center justify-between">
-                Hồ sơ &amp; Cài đặt
-                <ArrowRight className="w-4 h-4 opacity-60 group-hover:translate-x-0.5 transition" />
+                Hồ sơ &amp; HSK 1–6
+                <ArrowRight className="w-4 h-4 opacity-70 group-hover:translate-x-0.5 transition" aria-hidden="true" />
               </h3>
-              <p className="text-xs text-[#6E655C] mt-1">
-                Quản lý tài khoản Google, mục tiêu ngày &amp; Pinyin
+              <p className="text-xs text-[#6B6259] mt-1">
+                Cài đặt cấp HSK, Pinyin &amp; Google
               </p>
             </div>
           </button>
         </div>
       </section>
 
-      {/* 3. Daily Phrase Spotlight + App Info */}
+      {/* 3. Daily Phrase + HSK Milestones (Compact 2-Column Grid) */}
       <div className="grid grid-cols-1 lg:grid-cols-5 gap-4">
         {/* Daily Phrase Card */}
         {dailyVocab && (
-          <section className="lg:col-span-2 rounded-3xl bg-white border border-[#EFE9E0] p-5 flex flex-col justify-between gap-4 shadow-xs">
-            <div className="flex items-center justify-between">
+          <section className="lg:col-span-2 rounded-3xl bg-white border-2 border-[#EFE9E0] p-5 flex flex-col justify-between gap-4 shadow-xs">
+            <div className="flex items-center justify-between gap-2">
               <span className="text-[11px] font-bold uppercase tracking-wider text-[#0F9D7A] bg-[#0F9D7A]/10 px-2.5 py-1 rounded-full">
                 Mẫu từ hôm nay
               </span>
               <button
                 type="button"
                 onClick={() => setPhraseIndex((i) => (i + 1) % vocabList.length)}
-                className="inline-flex items-center gap-1 text-xs font-bold text-[#6E655C] hover:text-[#1E1B18] transition"
+                className="min-h-[36px] px-2.5 py-1 rounded-xl inline-flex items-center gap-1.5 text-xs font-bold text-[#5C534A] hover:bg-[#FAF6F0] transition"
                 title="Đổi từ khác"
               >
-                <RefreshCw className="w-3.5 h-3.5" /> Đổi từ
+                <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" /> Đổi từ
               </button>
             </div>
 
@@ -319,9 +287,9 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 type="button"
                 onClick={() => speakChinese(dailyVocab.hanzi, 0.85)}
                 className="w-12 h-12 rounded-2xl bg-[#FF5A36]/12 hover:bg-[#FF5A36]/20 text-[#FF5A36] flex items-center justify-center shrink-0 transition"
-                title="Nghe phát âm"
+                aria-label="Nghe phát âm mẫu từ hôm nay"
               >
-                <Volume2 className="w-6 h-6" />
+                <Volume2 className="w-6 h-6" aria-hidden="true" />
               </button>
             </div>
 
@@ -334,87 +302,65 @@ export const HomeView: React.FC<HomeViewProps> = ({
           </section>
         )}
 
-        {/* About App & Content Overview */}
-        <section className="lg:col-span-3 rounded-3xl bg-white border border-[#EFE9E0] p-5 space-y-4 shadow-xs">
-          <div className="flex items-center justify-between">
+        {/* HSK Milestones & App Summary */}
+        <section className="lg:col-span-3 rounded-3xl bg-white border-2 border-[#EFE9E0] p-5 space-y-4 shadow-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-base font-extrabold text-[#1E1B18] flex items-center gap-2">
-              <Layers className="w-5 h-5 text-[#FF5A36]" />
-              Về ứng dụng &amp; Nội dung học
+              <Target className="w-5 h-5 text-[#FF5A36]" aria-hidden="true" />
+              Cột mốc {hskTrack.name} ({hskTrack.vocabTarget})
             </h2>
-            <span className="text-[11px] font-bold text-[#6E655C]">Phiên bản PWA 1.0</span>
+            <button
+              type="button"
+              onClick={() => onNavigate('profile')}
+              className="text-xs font-bold text-[#FF5A36] hover:underline"
+            >
+              Đổi cấp HSK →
+            </button>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-            <div className="rounded-2xl bg-[#FAF6F0] p-3">
-              <BookOpen className="w-4 h-4 text-[#FF5A36] mb-1.5" />
-              <div className="text-xs font-extrabold text-[#1E1B18]">Cầu nối Hán-Việt</div>
-              <p className="text-[11px] text-[#5C534A] mt-0.5 leading-relaxed">
-                Tận dụng 60% vốn từ gốc Hán giúp người Việt nhớ nghĩa cực nhanh.
-              </p>
+            {hskTrack.milestones.map((m, idx) => (
+              <div
+                key={idx}
+                className="rounded-2xl bg-[#FAF6F0] px-3.5 py-3 flex items-start gap-2.5 text-xs font-semibold text-[#1E1B18]"
+              >
+                <span className="w-6 h-6 rounded-full bg-[#FF5A36]/15 text-[#FF5A36] font-black text-[11px] flex items-center justify-center shrink-0">
+                  {idx + 1}
+                </span>
+                <span>{m}</span>
+              </div>
+            ))}
+          </div>
+
+          {/* Highlights */}
+          <div className="grid grid-cols-3 gap-2 pt-1">
+            <div className="rounded-2xl bg-[#FFFDF9] border border-[#EFE9E0] p-3 text-center">
+              <BookOpen className="w-4 h-4 text-[#FF5A36] mx-auto mb-1" aria-hidden="true" />
+              <div className="text-xs font-extrabold text-[#1E1B18]">Hán-Việt</div>
+              <div className="text-[11px] text-[#6B6259]">Nhớ nghĩa nhanh</div>
             </div>
-            <div className="rounded-2xl bg-[#FAF6F0] p-3">
-              <Flame className="w-4 h-4 text-[#0F9D7A] mb-1.5" />
-              <div className="text-xs font-extrabold text-[#1E1B18]">Tình huống thật</div>
-              <p className="text-[11px] text-[#5C534A] mt-0.5 leading-relaxed">
-                Gọi trà sữa, hỏi đường, mặc cả, tính tiền — học xong dùng được ngay.
-              </p>
+            <div className="rounded-2xl bg-[#FFFDF9] border border-[#EFE9E0] p-3 text-center">
+              <Flame className="w-4 h-4 text-[#0F9D7A] mx-auto mb-1" aria-hidden="true" />
+              <div className="text-xs font-extrabold text-[#1E1B18]">6 bước học</div>
+              <div className="text-[11px] text-[#6B6259]">Nghe Nói Đọc Viết</div>
             </div>
-            <div className="rounded-2xl bg-[#FAF6F0] p-3">
-              <ShieldCheck className="w-4 h-4 text-[#7C3AED] mb-1.5" />
-              <div className="text-xs font-extrabold text-[#1E1B18]">Đồng bộ Google</div>
-              <p className="text-[11px] text-[#5C534A] mt-0.5 leading-relaxed">
-                Lưu Streak, XP và kho từ SRS an toàn trên Supabase theo từng tài khoản.
-              </p>
+            <div className="rounded-2xl bg-[#FFFDF9] border border-[#EFE9E0] p-3 text-center">
+              <ShieldCheck className="w-4 h-4 text-[#7C3AED] mx-auto mb-1" aria-hidden="true" />
+              <div className="text-xs font-extrabold text-[#1E1B18]">Google Sync</div>
+              <div className="text-[11px] text-[#6B6259]">Lưu trên Supabase</div>
             </div>
           </div>
 
-          {/* 3-stage summary */}
-          <div className="pt-1 space-y-2">
-            <div className="text-xs font-bold uppercase tracking-wider text-[#8C8277]">
-              Cấu trúc 3 chặng nội dung
-            </div>
-            <div className="space-y-1.5">
-              {stages.map((st) => {
-                const count = lessons.filter((l) => l.stageId === st.id).length;
-                const done = lessons.filter(
-                  (l) => l.stageId === st.id && progress.completedLessonIds.includes(l.id)
-                ).length;
-                return (
-                  <button
-                    key={st.id}
-                    type="button"
-                    onClick={() => onNavigate('learn')}
-                    className="w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl bg-[#FFFDF9] border border-[#EFE9E0] hover:border-[#FF5A36]/50 text-left transition"
-                  >
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <CheckCircle2
-                        className={`w-4 h-4 shrink-0 ${
-                          done === count && count > 0 ? 'text-[#0F9D7A]' : 'text-[#D6CFC5]'
-                        }`}
-                      />
-                      <span className="text-xs font-bold text-[#1E1B18] truncate">{st.title}</span>
-                    </div>
-                    <span className="text-[11px] font-bold text-[#6E655C] shrink-0">
-                      {done}/{count} bài
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="flex items-center justify-between pt-1 text-[11px] text-[#6E655C]">
-            <span className="inline-flex items-center gap-1">
-              <Award className="w-3.5 h-3.5 text-[#D97706]" />
-              Tổng cộng {lessons.length} bài học • {vocabList.length} từ vựng cốt lõi
+          {/* Quick stage progress */}
+          <div className="flex items-center justify-between pt-1 text-xs text-[#6B6259]">
+            <span className="inline-flex items-center gap-1.5 font-semibold">
+              <Layers className="w-4 h-4 text-[#0F9D7A]" aria-hidden="true" />
+              {stages.length} chặng • {lessons.length} bài • {vocabList.length} từ vựng
             </span>
-            <button
-              type="button"
-              onClick={() => onNavigate('learn')}
-              className="font-bold text-[#FF5A36] hover:underline"
-            >
-              Xem toàn bộ lộ trình →
-            </button>
+            <span className="inline-flex items-center gap-1 font-bold text-[#D97706]">
+              <Award className="w-4 h-4" aria-hidden="true" />
+              {completedCount} bài xong
+            </span>
           </div>
         </section>
       </div>

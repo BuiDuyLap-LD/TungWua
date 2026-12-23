@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Award, BookMarked, Cloud, CloudOff, Flame, LogOut, Smartphone, Target, Trash2 } from 'lucide-react';
+import { GoalIcon } from '../../core/components/GoalIcon';
 import { isSupabaseConfigured, supabase } from '../../core/api/supabase';
 import { AuthUserMeta, signInWithGoogle } from '../../core/api/dataService';
 import { getHskTrack, HSK_TRACKS, LEARNING_GOALS } from '../../core/data/hskTracks';
@@ -231,13 +232,15 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                 key={g.id}
                 type="button"
                 onClick={() => onUpdateSettings({ learningGoal: g.id })}
-                className={`p-2.5 rounded-2xl border-2 text-left transition flex items-center gap-2 ${
+                className={`min-h-[44px] p-2.5 rounded-2xl tactile-card text-left flex items-center gap-2.5 ${
                   progress.learningGoal === g.id
                     ? 'border-[#0F9D7A] bg-[#0F9D7A]/8'
                     : 'border-[#EFE9E0] bg-white hover:border-[#D4C8B8]'
                 }`}
               >
-                <span className="text-lg">{g.icon}</span>
+                <span className="w-7 h-7 rounded-lg bg-[#0F9D7A]/12 text-[#0F9D7A] flex items-center justify-center shrink-0">
+                  <GoalIcon goalId={g.id} className="w-4 h-4" />
+                </span>
                 <span className="text-xs font-bold text-[#1E1B18]">{g.label}</span>
               </button>
             ))}
