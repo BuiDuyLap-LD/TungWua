@@ -73,8 +73,13 @@ export interface SrsCardState {
   correctCount: number;
 }
 
+export type HskLevel = 1 | 2 | 3 | 4 | 5 | 6;
+export type LearningGoalId = 'daily' | 'work' | 'travel' | 'exam';
+
 export interface UserProgress {
   onboarded: boolean;
+  targetHskLevel: HskLevel;
+  learningGoal: LearningGoalId;
   dailyGoalMinutes: 5 | 10 | 15;
   showPinyin: boolean;
   xp: number;

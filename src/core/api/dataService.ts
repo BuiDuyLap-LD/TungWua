@@ -1,6 +1,6 @@
 import { LESSONS, STAGES, VOCAB_BANK } from '../data/curriculum';
 import { isSupabaseConfigured, supabase } from './supabase';
-import { Lesson, SrsCardState, Stage, UserProgress, VocabItem } from '../types/curriculum';
+import { HskLevel, LearningGoalId, Lesson, SrsCardState, Stage, UserProgress, VocabItem } from '../types/curriculum';
 
 export interface CurriculumBundle {
   stages: Stage[];
@@ -121,6 +121,8 @@ export async function loadCloudProgress(
 
     return {
       onboarded: p.onboarded || localFallback.onboarded,
+      targetHskLevel: ((p.target_hsk_level as HskLevel) || localFallback.targetHskLevel || 1),
+      learningGoal: ((p.learning_goal as LearningGoalId) || localFallback.learningGoal || 'daily'),
       dailyGoalMinutes: (p.daily_goal_minutes as 5 | 10 | 15) || localFallback.dailyGoalMinutes,
       showPinyin: p.show_pinyin ?? localFallback.showPinyin,
       xp: Math.max(p.xp ?? 0, localFallback.xp),
@@ -169,6 +171,8 @@ export async function syncCloudProgress(
       ...(meta?.displayName ? { display_name: meta.displayName } : {}),
       ...(meta?.avatarUrl ? { avatar_url: meta.avatarUrl } : {}),
       onboarded: progress.onboarded,
+      target_hsk_level: progress.targetHskLevel,
+      learning_goal: progress.learningGoal,
       daily_goal_minutes: progress.dailyGoalMinutes,
       show_pinyin: progress.showPinyin,
       xp: progress.xp,

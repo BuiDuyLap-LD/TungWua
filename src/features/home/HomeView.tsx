@@ -14,10 +14,12 @@ import {
   RefreshCw,
   ShieldCheck,
   Sparkles,
+  Target,
   User as UserIcon,
   Volume2
 } from 'lucide-react';
 import { AuthUserMeta } from '../../core/api/dataService';
+import { getHskTrack, getLearningGoal } from '../../core/data/hskTracks';
 import { Lesson, Stage, UserProgress, VocabItem } from '../../core/types/curriculum';
 import { speakChinese } from '../../core/utils/speech';
 import { getDueSrsVocabIds } from '../../core/utils/srs';
@@ -60,6 +62,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
   const nextLesson =
     lessons.find((l) => !progress.completedLessonIds.includes(l.id)) || lessons[lessons.length - 1];
 
+  const hskTrack = getHskTrack(progress.targetHskLevel);
+  const goalInfo = getLearningGoal(progress.learningGoal);
   const firstName = authUser?.displayName?.split(' ').slice(-1)[0] || 'bạn';
 
   return (
@@ -73,16 +77,20 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
         <div className="relative flex flex-col md:flex-row md:items-center justify-between gap-5">
           <div className="space-y-2 max-w-xl">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/18 text-[11px] font-bold backdrop-blur-xs">
-              <Sparkles className="w-3.5 h-3.5" />
-              HánNgữGo • Tiếng Trung Đời Sống
+            <div className="inline-flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/18 text-[11px] font-bold backdrop-blur-xs">
+                <Sparkles className="w-3.5 h-3.5" />
+                HánNgữGo • Mục tiêu {hskTrack.name}
+              </span>
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/15 text-[11px] font-bold">
+                {goalInfo.icon} {goalInfo.label}
+              </span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-black tracking-tight">
               Chào {firstName}, hôm nay học 4 phút nhé!
             </h1>
             <p className="text-xs sm:text-sm text-white/90 leading-relaxed">
-              Lộ trình thực chiến cho người mới: nghe tình huống thật, nhớ chữ nhanh qua âm{' '}
-              <strong>Hán-Việt</strong> và tập viết bộ thủ ngay trên trình duyệt.
+              {goalInfo.motivation} Trọng tâm {hskTrack.name}: {hskTrack.outcome}
             </p>
 
             {/* Daily goal bar */}
@@ -122,6 +130,38 @@ export const HomeView: React.FC<HomeViewProps> = ({
               Bảng 4 Thanh điệu
             </button>
           </div>
+        </div>
+      </section>
+
+      {/* HSK Milestones Motivation Strip */}
+      <section className="rounded-3xl bg-white border border-[#EFE9E0] p-4 sm:p-5 shadow-xs">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div className="flex items-center gap-2">
+            <Target className="w-4 h-4 text-[#FF5A36]" />
+            <h2 className="text-sm font-extrabold text-[#1E1B18]">
+              Cột mốc chinh phục {hskTrack.name} ({hskTrack.vocabTarget})
+            </h2>
+          </div>
+          <button
+            type="button"
+            onClick={() => onNavigate('profile')}
+            className="text-xs font-bold text-[#FF5A36] hover:underline"
+          >
+            Đổi cấp HSK / Mục tiêu
+          </button>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          {hskTrack.milestones.map((m, idx) => (
+            <div
+              key={idx}
+              className="rounded-2xl bg-[#FAF6F0] px-3.5 py-2.5 flex items-center gap-2.5 text-xs font-semibold text-[#1E1B18]"
+            >
+              <span className="w-6 h-6 rounded-full bg-[#FF5A36]/15 text-[#FF5A36] font-black text-[11px] flex items-center justify-center shrink-0">
+                {idx + 1}
+              </span>
+              <span>{m}</span>
+            </div>
+          ))}
         </div>
       </section>
 

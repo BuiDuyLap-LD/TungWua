@@ -1,5 +1,6 @@
 import React from 'react';
-import { BookOpen, CheckCircle2, Clock, Lock, Play, Sparkles, Volume2 } from 'lucide-react';
+import { BookOpen, CheckCircle2, Clock, Lock, Play, Sparkles, Target, Volume2 } from 'lucide-react';
+import { getHskTrack, getLearningGoal } from '../../core/data/hskTracks';
 import { Lesson, Stage, UserProgress } from '../../core/types/curriculum';
 
 interface LearningPathProps {
@@ -18,6 +19,15 @@ export const LearningPath: React.FC<LearningPathProps> = ({
   onOpenToneGuide
 }) => {
   const goalPct = Math.min(100, Math.round((progress.todayMinutes / progress.dailyGoalMinutes) * 100));
+  const hskTrack = getHskTrack(progress.targetHskLevel);
+  const goalInfo = getLearningGoal(progress.learningGoal);
+
+  // Order stages by priority for the selected HSK level
+  const orderedStages = [...stages].sort((a, b) => {
+    const idxA = hskTrack.priorityStageIds.indexOf(a.id);
+    const idxB = hskTrack.priorityStageIds.indexOf(b.id);
+    return (idxA === -1 ? 99 : idxA) - (idxB === -1 ? 99 : idxB);
+  });
 
   // Determine the next recommended lesson
   const nextLesson =
@@ -79,9 +89,25 @@ export const LearningPath: React.FC<LearningPathProps> = ({
         </div>
       </div>
 
+      {/* HSK Track Focus Banner */}
+      <div className="rounded-2xl bg-[#FAF6F0] border border-[#EFE9E0] px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-2 text-xs">
+          <Target className="w-4 h-4 text-[#FF5A36] shrink-0" />
+          <span>
+            Đang ưu tiên lộ trình <strong>{hskTrack.name}</strong> ({hskTrack.vocabTarget}) •{' '}
+            {goalInfo.icon} <strong>{goalInfo.label}</strong>
+          </span>
+        </div>
+        {!hskTrack.isContentReady && (
+          <span className="text-[11px] font-semibold text-[#92400E]">
+            Đang học bộ nền tảng (kho từ {hskTrack.name} sẽ cập nhật thêm)
+          </span>
+        )}
+      </div>
+
       {/* Stages & Lesson Path */}
       <div className="space-y-8">
-        {stages.map((stage) => {
+        {orderedStages.map((stage, stageIdx) => {
           const stageLessons = lessons.filter((l) => l.stageId === stage.id);
           const completedInStage = stageLessons.filter((l) =>
             progress.completedLessonIds.includes(l.id)
@@ -95,11 +121,18 @@ export const LearningPath: React.FC<LearningPathProps> = ({
               >
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <span
-                      className={`inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full ${stage.badgeColor} mb-2`}
-                    >
-                      {completedInStage}/{stageLessons.length} bài hoàn thành
-                    </span>
+                    <div className="flex flex-wrap items-center gap-2 mb-2">
+                      <span
+                        className={`inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full ${stage.badgeColor}`}
+                      >
+                        {completedInStage}/{stageLessons.length} bài hoàn thành
+                      </span>
+                      {stageIdx === 0 && (
+                        <span className="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white/80 text-[#FF5A36]">
+                          Ưu tiên cho {hskTrack.name}
+                        </span>
+                      )}
+                    </div>
                     <h3 className="text-lg font-extrabold text-[#1E1B18]">{stage.title}</h3>
                     <p className="text-xs sm:text-sm text-[#5C534A] mt-0.5">{stage.description}</p>
                   </div>

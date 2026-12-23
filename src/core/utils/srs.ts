@@ -26,6 +26,8 @@ export function getTodayDateString(): string {
 export function getDefaultProgress(): UserProgress {
   return {
     onboarded: false,
+    targetHskLevel: 1,
+    learningGoal: 'daily',
     dailyGoalMinutes: 10,
     showPinyin: true,
     xp: 0,

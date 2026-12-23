@@ -52,6 +52,8 @@ create table if not exists public.user_profiles (
   display_name text,
   avatar_url text,
   onboarded boolean not null default true,
+  target_hsk_level integer not null default 1,
+  learning_goal text not null default 'daily',
   daily_goal_minutes integer not null default 10,
   show_pinyin boolean not null default true,
   xp integer not null default 0,
@@ -65,6 +67,8 @@ create table if not exists public.user_profiles (
 alter table public.user_profiles add column if not exists email text;
 alter table public.user_profiles add column if not exists display_name text;
 alter table public.user_profiles add column if not exists avatar_url text;
+alter table public.user_profiles add column if not exists target_hsk_level integer not null default 1;
+alter table public.user_profiles add column if not exists learning_goal text not null default 'daily';
 
 create table if not exists public.user_lesson_progress (
   user_id uuid not null references auth.users(id) on delete cascade,

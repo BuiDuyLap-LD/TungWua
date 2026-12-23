@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { Award, BookMarked, Cloud, CloudOff, Flame, LogOut, Smartphone, Trash2 } from 'lucide-react';
+import { Award, BookMarked, Cloud, CloudOff, Flame, LogOut, Smartphone, Target, Trash2 } from 'lucide-react';
 import { isSupabaseConfigured, supabase } from '../../core/api/supabase';
 import { AuthUserMeta, signInWithGoogle } from '../../core/api/dataService';
-import { UserProgress } from '../../core/types/curriculum';
+import { getHskTrack, HSK_TRACKS, LEARNING_GOALS } from '../../core/data/hskTracks';
+import { HskLevel, UserProgress } from '../../core/types/curriculum';
 
 interface ProfileViewProps {
   totalLessons: number;
@@ -165,6 +166,83 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
             {authError && <p className="text-xs font-semibold text-[#DC2626]">{authError}</p>}
           </div>
         )}
+      </div>
+
+      {/* HSK 1-6 & Learning Goal Settings */}
+      <div className="rounded-3xl bg-white border border-[#EFE9E0] p-4 sm:p-5 space-y-4">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <Target className="w-5 h-5 text-[#FF5A36]" />
+            <h3 className="text-sm font-extrabold text-[#1E1B18]">
+              Lộ trình HSK (1 – 6) &amp; Mục tiêu đi kèm
+            </h3>
+          </div>
+          <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#FF5A36]/12 text-[#FF5A36]">
+            HSK {progress.targetHskLevel}
+          </span>
+        </div>
+
+        <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
+          {HSK_TRACKS.map((t) => (
+            <button
+              key={t.level}
+              type="button"
+              onClick={() =>
+                onUpdateSettings({
+                  targetHskLevel: t.level as HskLevel,
+                  showPinyin: t.recommendedPinyin
+                })
+              }
+              className={`py-2 px-2 rounded-2xl border-2 text-center transition ${
+                progress.targetHskLevel === t.level
+                  ? 'border-[#FF5A36] bg-[#FF5A36]/10 text-[#FF5A36]'
+                  : 'border-[#EFE9E0] bg-[#FFFDF9] text-[#1E1B18] hover:border-[#D4C8B8]'
+              }`}
+            >
+              <div className="text-xs font-black">{t.name}</div>
+              <div className="text-[10px] text-[#6E655C]">{t.vocabTarget}</div>
+            </button>
+          ))}
+        </div>
+
+        {(() => {
+          const track = getHskTrack(progress.targetHskLevel);
+          return (
+            <div className="rounded-2xl bg-[#FAF6F0] p-3.5 text-xs space-y-1">
+              <div className="font-extrabold text-[#1E1B18]">
+                Trọng tâm {track.name} ({track.tagline}):
+              </div>
+              <p className="text-[#5C534A] leading-relaxed">{track.outcome}</p>
+              {!track.isContentReady && (
+                <p className="text-[11px] text-[#92400E] font-semibold pt-1">
+                  * Ghi chú: Hệ thống hiện có bộ từ nền tảng HSK 1–2; phần từ vựng chuyên sâu cho{' '}
+                  {track.name} sẽ tự động cập nhật khi kho từ được mở rộng.
+                </p>
+              )}
+            </div>
+          );
+        })()}
+
+        <div>
+          <div className="text-xs font-bold text-[#6E655C] mb-2">Mục tiêu tạo động lực:</div>
+          <div className="grid grid-cols-2 gap-2">
+            {LEARNING_GOALS.map((g) => (
+              <button
+                key={g.id}
+                type="button"
+                onClick={() => onUpdateSettings({ learningGoal: g.id })}
+                className={`p-2.5 rounded-2xl border-2 text-left transition flex items-center gap-2 ${
+                  progress.learningGoal === g.id
+                    ? 'border-[#0F9D7A] bg-[#0F9D7A]/8'
+                    : 'border-[#EFE9E0] bg-white hover:border-[#D4C8B8]'
+                }`}
+              >
+                <span className="text-lg">{g.icon}</span>
+                <span className="text-xs font-bold text-[#1E1B18]">{g.label}</span>
+              </button>
+            ))}
+          </div>
+        </div>
       </div>
 
       {/* Settings */}

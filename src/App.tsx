@@ -19,7 +19,7 @@ import { ToneGuideModal } from './features/learning/ToneGuideModal';
 import { SrsReviewView } from './features/review/SrsReviewView';
 import { HanziLabView } from './features/hanzi/HanziLabView';
 import { ProfileView } from './features/profile/ProfileView';
-import { Lesson, Stage, UserProgress, VocabItem } from './core/types/curriculum';
+import { HskLevel, LearningGoalId, Lesson, Stage, UserProgress, VocabItem } from './core/types/curriculum';
 import {
   getDefaultProgress,
   getDueSrsVocabIds,
@@ -147,10 +147,17 @@ export function App() {
 
   const dueCount = getDueSrsVocabIds(progress.srsCards).length;
 
-  const handleCompleteOnboarding = (dailyGoalMinutes: 5 | 10 | 15, showPinyin: boolean) => {
+  const handleCompleteOnboarding = (
+    targetHskLevel: HskLevel,
+    learningGoal: LearningGoalId,
+    dailyGoalMinutes: 5 | 10 | 15,
+    showPinyin: boolean
+  ) => {
     setProgress((prev) => ({
       ...prev,
       onboarded: true,
+      targetHskLevel,
+      learningGoal,
       dailyGoalMinutes,
       showPinyin
     }));
