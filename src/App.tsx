@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { User } from '@supabase/supabase-js';
-import { BookOpen, Brain, Flame, Map, PenTool, Sparkles, User as UserIcon } from 'lucide-react';
+import { BookOpen, Brain, Flame, Home, Map, PenTool, Sparkles, User as UserIcon } from 'lucide-react';
 import { LESSONS, STAGES, VOCAB_BANK } from './core/data/curriculum';
 import { isSupabaseConfigured, supabase } from './core/api/supabase';
 import {
@@ -10,6 +10,7 @@ import {
   syncCloudProgress
 } from './core/api/dataService';
 import { LoginScreen } from './features/auth/LoginScreen';
+import { AppTab, HomeView } from './features/home/HomeView';
 import { LearningPath } from './features/learning/LearningPath';
 import { LessonEngine } from './features/learning/LessonEngine';
 import { OnboardingModal } from './features/profile/OnboardingModal';
@@ -27,8 +28,6 @@ import {
   saveProgress,
   updateSrsCard
 } from './core/utils/srs';
-
-type Tab = 'learn' | 'review' | 'hanzi' | 'profile';
 
 function toAuthMeta(user: User | null): AuthUserMeta | null {
   if (!user) return null;
@@ -52,7 +51,7 @@ export function App() {
   const [authError, setAuthError] = useState<string | null>(null);
 
   const [progress, setProgress] = useState<UserProgress>(() => loadProgress(null));
-  const [activeTab, setActiveTab] = useState<Tab>('learn');
+  const [activeTab, setActiveTab] = useState<AppTab>('home');
   const [activeLesson, setActiveLesson] = useState<Lesson | null>(null);
   const [toneGuideOpen, setToneGuideOpen] = useState(false);
 
@@ -201,7 +200,8 @@ export function App() {
     }));
   };
 
-  const navItems: { id: Tab; label: string; icon: typeof Map; badge?: number }[] = [
+  const navItems: { id: AppTab; label: string; icon: typeof Map; badge?: number }[] = [
+    { id: 'home', label: 'Trang chủ', icon: Home },
     { id: 'learn', label: 'Lộ trình', icon: Map },
     { id: 'review', label: 'Ôn tập', icon: Brain, badge: dueCount > 0 ? dueCount : undefined },
     { id: 'hanzi', label: 'Luyện viết', icon: PenTool },
@@ -212,8 +212,12 @@ export function App() {
     <div className="min-h-screen flex flex-col bg-[#FFFDF9]">
       {/* Top App Bar */}
       <header className="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-[#EFE9E0]">
-        <div className="max-w-4xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5">
+        <div className="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+          <button
+            type="button"
+            onClick={() => setActiveTab('home')}
+            className="flex items-center gap-2.5 text-left hover:opacity-90 transition"
+          >
             <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#FF6B4A] to-[#E63E21] flex items-center justify-center text-white font-hanzi font-black text-lg shadow-sm">
               语
             </div>
@@ -225,7 +229,7 @@ export function App() {
                 Tiếng Trung Đời Sống
               </span>
             </div>
-          </div>
+          </button>
 
           {/* Desktop Nav */}
           <nav className="hidden md:flex items-center gap-1">
@@ -285,7 +289,19 @@ export function App() {
       </header>
 
       {/* Main Container */}
-      <main className="flex-1 max-w-4xl w-full mx-auto px-4 pt-5 pb-24 md:pb-10">
+      <main className="flex-1 max-w-5xl w-full mx-auto px-4 pt-5 pb-24 md:pb-10">
+        {activeTab === 'home' && (
+          <HomeView
+            authUser={authUser}
+            stages={stages}
+            lessons={lessons}
+            vocabBank={vocabBank}
+            progress={progress}
+            onNavigate={(tab) => setActiveTab(tab)}
+            onStartLesson={(lesson) => setActiveLesson(lesson)}
+            onOpenToneGuide={() => setToneGuideOpen(true)}
+          />
+        )}
         {activeTab === 'learn' && (
           <LearningPath
             stages={stages}
