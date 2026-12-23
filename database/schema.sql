@@ -97,12 +97,15 @@ alter table public.user_lesson_progress enable row level security;
 alter table public.user_srs_cards enable row level security;
 
 -- Curriculum: anyone can read
+drop policy if exists "Public read stages" on public.stages;
 create policy "Public read stages"
   on public.stages for select using (true);
 
+drop policy if exists "Public read vocab_items" on public.vocab_items;
 create policy "Public read vocab_items"
   on public.vocab_items for select using (true);
 
+drop policy if exists "Public read lessons" on public.lessons;
 create policy "Public read lessons"
   on public.lessons for select using (true);
 
