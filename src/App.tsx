@@ -208,6 +208,17 @@ export function App() {
     }));
   };
 
+  const handleAwardXp = (xpEarned: number) => {
+    if (xpEarned <= 0) return;
+    const today = getTodayDateString();
+    setProgress((prev) => ({
+      ...prev,
+      xp: prev.xp + xpEarned,
+      lastActiveDate: today,
+      streakDays: prev.lastActiveDate !== today ? prev.streakDays + 1 : Math.max(1, prev.streakDays)
+    }));
+  };
+
   const navItems: { id: AppTab; label: string; icon: typeof Map; badge?: number }[] = [
     { id: 'home', label: 'Trang chủ', icon: Home },
     { id: 'learn', label: 'Lộ trình', icon: Map },
@@ -324,6 +335,7 @@ export function App() {
             vocabBank={vocabBank}
             progress={progress}
             onReviewCard={handleReviewCard}
+            onAwardXp={handleAwardXp}
           />
         )}
         {activeTab === 'hanzi' && <HanziLabView vocabBank={vocabBank} />}
