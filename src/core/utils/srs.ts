@@ -31,6 +31,8 @@ export function getDefaultProgress(): UserProgress {
     dailyGoalMinutes: 10,
     showPinyin: true,
     xp: 0,
+    spentXp: 0,
+    streakFreezes: 0,
     streakDays: 0,
     lastActiveDate: '',
     todayMinutes: 0,
@@ -46,16 +48,26 @@ export function loadProgress(userId?: string | null): UserProgress {
     const parsed = JSON.parse(raw) as UserProgress;
     const today = getTodayDateString();
 
-    // Reset daily minutes if it's a new day
+    // Reset daily minutes if it's a new day; auto-use 1 Streak Freeze if missed exactly 1 day
     if (parsed.lastActiveDate && parsed.lastActiveDate !== today) {
       const last = new Date(parsed.lastActiveDate);
       const curr = new Date(today);
       const diffDays = Math.round((curr.getTime() - last.getTime()) / (1000 * 60 * 60 * 24));
+      let nextStreak = parsed.streakDays ?? 0;
+      let nextFreezes = parsed.streakFreezes ?? 0;
+
+      if (diffDays === 2 && nextFreezes > 0 && nextStreak > 0) {
+        nextFreezes -= 1;
+      } else if (diffDays > 1) {
+        nextStreak = 0;
+      }
+
       return {
         ...getDefaultProgress(),
         ...parsed,
         todayMinutes: 0,
-        streakDays: diffDays > 1 ? 0 : parsed.streakDays
+        streakDays: nextStreak,
+        streakFreezes: nextFreezes
       };
     }
 

@@ -126,6 +126,8 @@ export async function loadCloudProgress(
       dailyGoalMinutes: (p.daily_goal_minutes as 5 | 10 | 15) || localFallback.dailyGoalMinutes,
       showPinyin: p.show_pinyin ?? localFallback.showPinyin,
       xp: Math.max(p.xp ?? 0, localFallback.xp),
+      spentXp: Math.max(p.spent_xp ?? 0, localFallback.spentXp ?? 0),
+      streakFreezes: Math.max(p.streak_freezes ?? 0, localFallback.streakFreezes ?? 0),
       streakDays: Math.max(p.streak_days ?? 0, localFallback.streakDays),
       lastActiveDate: p.last_active_date || localFallback.lastActiveDate,
       todayMinutes: Math.max(p.today_minutes ?? 0, localFallback.todayMinutes),
@@ -176,6 +178,8 @@ export async function syncCloudProgress(
       daily_goal_minutes: progress.dailyGoalMinutes,
       show_pinyin: progress.showPinyin,
       xp: progress.xp,
+      spent_xp: progress.spentXp,
+      streak_freezes: progress.streakFreezes,
       streak_days: progress.streakDays,
       last_active_date: progress.lastActiveDate,
       today_minutes: progress.todayMinutes,
@@ -206,5 +210,33 @@ export async function syncCloudProgress(
     }
   } catch {
     // Keep silent on offline/network errors; localStorage retains progress
+  }
+}
+
+export interface LeaderboardEntry {
+  userId: string;
+  displayName: string;
+  avatarUrl: string | null;
+  xp: number;
+  streakDays: number;
+  targetHskLevel: number;
+}
+
+export async function fetchLeaderboard(limit = 10): Promise<LeaderboardEntry[]> {
+  if (!isSupabaseConfigured || !supabase) return [];
+
+  try {
+    const { data, error } = await supabase.rpc('get_leaderboard', { limit_count: limit });
+    if (error || !Array.isArray(data)) return [];
+    return data.map((row) => ({
+      userId: row.user_id as string,
+      displayName: (row.display_name as string) || 'Người học HánNgữGo',
+      avatarUrl: (row.avatar_url as string | null) ?? null,
+      xp: Number(row.xp ?? 0),
+      streakDays: Number(row.streak_days ?? 0),
+      targetHskLevel: Number(row.target_hsk_level ?? 1)
+    }));
+  } catch {
+    return [];
   }
 }

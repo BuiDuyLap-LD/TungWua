@@ -83,6 +83,8 @@ export interface UserProgress {
   dailyGoalMinutes: 5 | 10 | 15;
   showPinyin: boolean;
   xp: number;
+  spentXp: number;
+  streakFreezes: number;
   streakDays: number;
   lastActiveDate: string; // YYYY-MM-DD
   todayMinutes: number;

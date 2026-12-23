@@ -20,6 +20,7 @@ import {
 import { AuthUserMeta } from '../../core/api/dataService';
 import { GoalIcon } from '../../core/components/GoalIcon';
 import { getHskTrack, getLearningGoal } from '../../core/data/hskTracks';
+import { getXpRankInfo } from '../../core/data/xpSystem';
 import { Lesson, Stage, UserProgress, VocabItem } from '../../core/types/curriculum';
 import { speakChinese } from '../../core/utils/speech';
 import { getDueSrsVocabIds } from '../../core/utils/srs';
@@ -64,6 +65,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
   const hskTrack = getHskTrack(progress.targetHskLevel);
   const goalInfo = getLearningGoal(progress.learningGoal);
+  const rankInfo = getXpRankInfo(progress.xp);
   const firstName = authUser?.displayName?.split(' ').slice(-1)[0] || 'bạn';
 
   return (
@@ -351,7 +353,23 @@ export const HomeView: React.FC<HomeViewProps> = ({
             </div>
           </div>
 
-          {/* Quick stage progress */}
+          {/* Quick stage progress + XP Rank */}
+          <div className="rounded-2xl bg-[#FAF6F0] px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div className="flex items-center gap-2">
+              <span
+                className={`text-[10px] font-extrabold px-2 py-0.5 rounded-full ${rankInfo.currentRank.badgeColor}`}
+              >
+                Lv.{rankInfo.currentRank.level}
+              </span>
+              <span className="font-extrabold text-[#1E1B18]">{rankInfo.currentRank.title}</span>
+            </div>
+            <span className="font-bold text-[#6B6259]">
+              {rankInfo.nextRank
+                ? `Còn ${rankInfo.xpToNext} XP lên ${rankInfo.nextRank.title}`
+                : 'Đã đạt cấp cao nhất!'}
+            </span>
+          </div>
+
           <div className="flex items-center justify-between pt-1 text-xs text-[#6B6259]">
             <span className="inline-flex items-center gap-1.5 font-semibold">
               <Layers className="w-4 h-4 text-[#0F9D7A]" aria-hidden="true" />
