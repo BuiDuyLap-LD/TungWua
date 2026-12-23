@@ -16,16 +16,16 @@ export const HSK_TRACKS: HskTrackInfo[] = [
   {
     level: 1,
     name: 'HSK 1',
-    tagline: 'Khởi đầu từ số 0',
-    vocabTarget: '~150 từ',
+    tagline: 'Trọn bộ 150 từ chuẩn',
+    vocabTarget: '150 từ',
     recommendedPinyin: true,
     isContentReady: true,
-    priorityStageIds: [1, 2, 3, 4],
-    outcome: 'Đọc chuẩn Pinyin & 4 thanh điệu, chào hỏi, hỏi giá, gọi món ăn đơn giản.',
+    priorityStageIds: [1, 2, 5, 6, 3, 4],
+    outcome: 'Đọc chuẩn Pinyin & 4 thanh điệu, nắm trọn 150 từ HSK 1 để chào hỏi, hỏi giá, gọi món và giao tiếp cơ bản.',
     milestones: [
       'Phá băng 4 thanh điệu & 20 nét cơ bản',
-      'Thuộc 150 từ cốt lõi qua âm Hán-Việt',
-      'Nói tự tin 15 câu giao tiếp sinh tồn'
+      'Thuộc trọn 150 từ HSK 1 qua âm Hán-Việt',
+      'Nói tự tin các tình huống sinh tồn & hằng ngày'
     ]
   },
   {

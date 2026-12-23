@@ -1,20 +1,38 @@
 import fs from 'node:fs';
 import { stripTypeScriptTypes } from 'node:module';
 
-let source = fs.readFileSync(new URL('../src/core/data/curriculum.ts', import.meta.url), 'utf8');
-source = source.replace(/^import\s+.*from\s+['"].*['"];?\r?\n/gm, '');
-const jsCode = stripTypeScriptTypes(source)
-  .replace(/export\s+const\s+/g, 'const ')
-  + '\nreturn { STAGES, VOCAB_BANK, LESSONS };';
+function loadTsData(relPath, returnExpr) {
+  let src = fs.readFileSync(new URL(relPath, import.meta.url), 'utf8');
+  src = src.replace(/^import\s+[\s\S]*?from\s+['"].*['"];?\r?\n/gm, '');
+  const jsCode =
+    stripTypeScriptTypes(src).replace(/export\s+const\s+/g, 'const ') + `\nreturn ${returnExpr};`;
+  return new Function(jsCode)();
+}
 
-const { STAGES, VOCAB_BANK, LESSONS } = new Function(jsCode)();
+const { HSK1_EXTRA_STAGES, HSK1_EXTRA_VOCAB, HSK1_EXTRA_LESSONS } = loadTsData(
+  '../src/core/data/hsk1Extra.ts',
+  '{ HSK1_EXTRA_STAGES, HSK1_EXTRA_VOCAB, HSK1_EXTRA_LESSONS }'
+);
+
+let currSrc = fs.readFileSync(new URL('../src/core/data/curriculum.ts', import.meta.url), 'utf8');
+currSrc = currSrc.replace(/^import\s+[\s\S]*?from\s+['"].*['"];?\r?\n/gm, '');
+const currJs =
+  stripTypeScriptTypes(currSrc).replace(/export\s+const\s+/g, 'const ') +
+  '\nreturn { STAGES, VOCAB_BANK, LESSONS };';
+
+const { STAGES, VOCAB_BANK, LESSONS } = new Function(
+  'HSK1_EXTRA_STAGES',
+  'HSK1_EXTRA_VOCAB',
+  'HSK1_EXTRA_LESSONS',
+  currJs
+)(HSK1_EXTRA_STAGES, HSK1_EXTRA_VOCAB, HSK1_EXTRA_LESSONS);
 
 const esc = (s) => "'" + String(s).replace(/'/g, "''") + "'";
 const jsonb = (v) => esc(JSON.stringify(v)) + '::jsonb';
 const intArr = (arr) => 'ARRAY[' + arr.join(',') + ']::integer[]';
 const txtArr = (arr) => (arr.length ? 'ARRAY[' + arr.map(esc).join(',') + ']::text[]' : "'{}'::text[]");
 
-const lines = ['-- HánNgữGo — Seed Data (Generated from src/data/curriculum.ts)', ''];
+const lines = ['-- HánNgữGo — Seed Data (Generated from src/core/data/curriculum.ts)', ''];
 
 lines.push('-- 1. STAGES');
 for (const s of STAGES) {
@@ -38,4 +56,6 @@ for (const l of LESSONS) {
 }
 
 fs.writeFileSync(new URL('./seed.sql', import.meta.url), lines.join('\n') + '\n', 'utf8');
-console.log(`Generated database/seed.sql: ${STAGES.length} stages, ${Object.keys(VOCAB_BANK).length} vocab, ${LESSONS.length} lessons.`);
+console.log(
+  `Generated database/seed.sql: ${STAGES.length} stages, ${Object.keys(VOCAB_BANK).length} vocab, ${LESSONS.length} lessons.`
+);

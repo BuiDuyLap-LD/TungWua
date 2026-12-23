@@ -1,6 +1,7 @@
 import { Lesson, Stage, VocabItem } from '../types/curriculum';
+import { HSK1_EXTRA_LESSONS, HSK1_EXTRA_STAGES, HSK1_EXTRA_VOCAB } from './hsk1Extra';
 
-export const STAGES: Stage[] = [
+const BASE_STAGES: Stage[] = [
   {
     id: 1,
     title: 'Chặng 1: Phá băng & Sinh tồn',
@@ -35,7 +36,7 @@ export const STAGES: Stage[] = [
   }
 ];
 
-export const VOCAB_BANK: Record<string, VocabItem> = {
+const BASE_VOCAB_BANK: Record<string, VocabItem> = {
   nihao: {
     id: 'nihao',
     hanzi: '你好',
@@ -930,7 +931,7 @@ export const VOCAB_BANK: Record<string, VocabItem> = {
   }
 };
 
-export const LESSONS: Lesson[] = [
+const BASE_LESSONS: Lesson[] = [
   {
     id: 'lesson-1',
     stageId: 1,
@@ -1608,3 +1609,7 @@ export const LESSONS: Lesson[] = [
     ]
   }
 ];
+
+export const STAGES: Stage[] = [...BASE_STAGES, ...HSK1_EXTRA_STAGES];
+export const VOCAB_BANK: Record<string, VocabItem> = { ...BASE_VOCAB_BANK, ...HSK1_EXTRA_VOCAB };
+export const LESSONS: Lesson[] = [...BASE_LESSONS, ...HSK1_EXTRA_LESSONS];
