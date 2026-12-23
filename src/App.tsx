@@ -11,6 +11,7 @@ import {
 } from './core/api/dataService';
 import { LoginScreen } from './features/auth/LoginScreen';
 import { AppTab, HomeView } from './features/home/HomeView';
+import { AiChatbotWidget } from './features/chatbot/AiChatbotWidget';
 import { LearningPath } from './features/learning/LearningPath';
 import { LessonEngine } from './features/learning/LessonEngine';
 import { OnboardingModal } from './features/profile/OnboardingModal';
@@ -370,6 +371,10 @@ export function App() {
           onClose={() => setActiveLesson(null)}
           onCompleteLesson={handleCompleteLesson}
         />
+      )}
+
+      {!activeLesson && (
+        <AiChatbotWidget stages={stages} lessons={lessons} vocabBank={vocabBank} />
       )}
     </div>
   );
