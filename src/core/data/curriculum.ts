@@ -20,10 +20,18 @@ export const STAGES: Stage[] = [
   {
     id: 3,
     title: 'Chặng 3: Phản xạ Hội thoại',
-    subtitle: 'Mua sắm, mặc cả & hẹn giờ',
+    subtitle: 'Mua sắm, mặc cả, thời tiết & sức khỏe',
     badgeColor: 'bg-[#7C3AED] text-white',
     accentBg: 'from-[#7C3AED]/12 to-[#EC4899]/10',
-    description: 'Ghép câu linh hoạt, trả giá khi mua đồ và hẹn gặp bạn bè tự nhiên.'
+    description: 'Ghép câu linh hoạt khi trả giá, hẹn gặp, nói về thời tiết và hỏi thăm sức khỏe.'
+  },
+  {
+    id: 4,
+    title: 'Chặng 4: Đời sống hiện đại & Du lịch',
+    subtitle: 'Thanh toán QR, giao hàng, siêu thị & đặt phòng',
+    badgeColor: 'bg-[#0284C7] text-white',
+    accentBg: 'from-[#0284C7]/12 to-[#0F9D7A]/10',
+    description: 'Xử lý trơn tru các tình huống hiện đại: quét mã QR, nhận shipper, đi siêu thị và check-in khách sạn.'
   }
 ];
 
@@ -472,6 +480,453 @@ export const VOCAB_BANK: Record<string, VocabItem> = {
       pinyin: 'Hǎo de, míngtiān jiàn!',
       meaning: 'Ok, ngày mai gặp nhé!'
     }
+  },
+  duibuqi: {
+    id: 'duibuqi',
+    hanzi: '对不起',
+    pinyin: 'duìbuqǐ',
+    hanViet: 'Đối bất khởi',
+    meaning: 'Xin lỗi',
+    tonePattern: [4, 0, 3],
+    radicals: [
+      { char: '寸', name: 'Thốn', meaning: 'Tấc / Phép tắc' },
+      { char: '走', name: 'Tẩu', meaning: 'Bước đi' }
+    ],
+    memoryTip: 'Hán-Việt "Đối bất khởi" — câu xin lỗi trang trọng và phổ biến nhất. Đáp lại bằng 没关系 (méi guānxi = không sao đâu).',
+    exampleSentence: {
+      hanzi: '对不起，我来晚了。',
+      pinyin: 'Duìbuqǐ, wǒ lái wǎn le.',
+      meaning: 'Xin lỗi, tôi đến muộn rồi.'
+    }
+  },
+  meiguanxi: {
+    id: 'meiguanxi',
+    hanzi: '没关系',
+    pinyin: 'méi guānxi',
+    hanViet: 'Một quan hệ',
+    meaning: 'Không sao đâu / Không có gì',
+    tonePattern: [2, 1, 0],
+    radicals: [
+      { char: '氵', name: 'Thủy', meaning: 'Nước' },
+      { char: '糸', name: 'Mịch', meaning: 'Sợi tơ' }
+    ],
+    memoryTip: 'Dùng ngay để đáp lại khi ai đó nói 对不起 (xin lỗi).',
+    exampleSentence: {
+      hanzi: '没关系，别客气。',
+      pinyin: 'Méi guānxi, bié kèqi.',
+      meaning: 'Không sao đâu, đừng khách sáo.'
+    }
+  },
+  tianqi: {
+    id: 'tianqi',
+    hanzi: '天气',
+    pinyin: 'tiānqì',
+    hanViet: 'Thiên khí',
+    meaning: 'Thời tiết',
+    tonePattern: [1, 4],
+    radicals: [
+      { char: '大', name: 'Đại', meaning: 'To lớn / Bầu trời' },
+      { char: '气', name: 'Khí', meaning: 'Không khí' }
+    ],
+    memoryTip: 'Âm Hán-Việt là "Thiên khí" (khí trời = thời tiết).',
+    exampleSentence: {
+      hanzi: '今天天气很热。',
+      pinyin: 'Jīntiān tiānqì hěn rè.',
+      meaning: 'Hôm nay thời tiết rất nóng.'
+    }
+  },
+  henre: {
+    id: 'henre',
+    hanzi: '很热',
+    pinyin: 'hěn rè',
+    hanViet: 'Ngận nhiệt',
+    meaning: 'Rất nóng',
+    tonePattern: [3, 4],
+    radicals: [
+      { char: '彳', name: 'Xích', meaning: 'Bước chân' },
+      { char: '灬', name: 'Hỏa', meaning: '4 chấm lửa' }
+    ],
+    memoryTip: 'Chữ 热 (nhiệt = nóng) có 4 chấm Hỏa (灬) ở dưới như ngọn lửa đang cháy!',
+    exampleSentence: {
+      hanzi: '外面很热，喝冰水吧。',
+      pinyin: 'Wàimiàn hěn rè, hē bīngshuǐ ba.',
+      meaning: 'Bên ngoài nóng lắm, uống nước đá đi.'
+    }
+  },
+  xiayu: {
+    id: 'xiayu',
+    hanzi: '下雨',
+    pinyin: 'xià yǔ',
+    hanViet: 'Hạ vũ',
+    meaning: 'Trời mưa',
+    tonePattern: [4, 3],
+    radicals: [
+      { char: '雨', name: 'Vũ', meaning: 'Cơn mưa' }
+    ],
+    memoryTip: 'Chữ 雨 (vũ = mưa) giống hình khung cửa sổ có 4 giọt mưa rơi bên trong!',
+    exampleSentence: {
+      hanzi: '今天下雨了，带伞吧。',
+      pinyin: 'Jīntiān xià yǔ le, dài sǎn ba.',
+      meaning: 'Hôm nay trời mưa rồi, mang ô theo nhé.'
+    }
+  },
+  shenti: {
+    id: 'shenti',
+    hanzi: '身体',
+    pinyin: 'shēntǐ',
+    hanViet: 'Thân thể',
+    meaning: 'Sức khỏe / Cơ thể',
+    tonePattern: [1, 3],
+    radicals: [
+      { char: '身', name: 'Thân', meaning: 'Thân mình' },
+      { char: '亻', name: 'Nhân đứng', meaning: 'Người' }
+    ],
+    memoryTip: 'Âm Hán-Việt "Thân thể". Hỏi thăm sức khỏe: 你身体好吗？',
+    exampleSentence: {
+      hanzi: '最近身体怎么样？',
+      pinyin: 'Zuìjìn shēntǐ zěnmeyàng?',
+      meaning: 'Dạo này sức khỏe thế nào?'
+    }
+  },
+  henlei: {
+    id: 'henlei',
+    hanzi: '很累',
+    pinyin: 'hěn lèi',
+    hanViet: 'Ngận lụy',
+    meaning: 'Rất mệt',
+    tonePattern: [3, 4],
+    radicals: [
+      { char: '田', name: 'Điền', meaning: 'Ruộng' },
+      { char: '糸', name: 'Mịch', meaning: 'Sợi dây' }
+    ],
+    memoryTip: 'Chữ 累 (lụy = mệt): làm ruộng (田) vất vả quá nên mệt!',
+    exampleSentence: {
+      hanzi: '工作了一天，我很累。',
+      pinyin: 'Gōngzuò le yì tiān, wǒ hěn lèi.',
+      meaning: 'Làm việc cả ngày, tôi mệt lắm.'
+    }
+  },
+  xiuxi: {
+    id: 'xiuxi',
+    hanzi: '休息',
+    pinyin: 'xiūxi',
+    hanViet: 'Hưu tức',
+    meaning: 'Nghỉ ngơi',
+    tonePattern: [1, 0],
+    radicals: [
+      { char: '亻', name: 'Nhân đứng', meaning: 'Người' },
+      { char: '木', name: 'Mộc', meaning: 'Cây' },
+      { char: '心', name: 'Tâm', meaning: 'Trái tim' }
+    ],
+    memoryTip: 'Chữ 休 (hưu) ghép từ 人 (người) + 木 (cây): người tựa vào gốc cây nghỉ ngơi!',
+    exampleSentence: {
+      hanzi: '你早点休息吧！',
+      pinyin: 'Nǐ zǎodiǎn xiūxi ba!',
+      meaning: 'Bạn nghỉ ngơi sớm đi nhé!'
+    }
+  },
+  weixin: {
+    id: 'weixin',
+    hanzi: '微信',
+    pinyin: 'Wēixìn',
+    hanViet: 'Vi tín',
+    meaning: 'WeChat (Ứng dụng nhắn tin & thanh toán)',
+    tonePattern: [1, 4],
+    radicals: [
+      { char: '彳', name: 'Xích', meaning: 'Bước đi' },
+      { char: '亻', name: 'Nhân đứng', meaning: 'Người' },
+      { char: '言', name: 'Ngôn', meaning: 'Lời nói' }
+    ],
+    memoryTip: '微 (vi = nhỏ) + 信 (tín = tin nhắn). Ở Trung Quốc hầu như ai cũng dùng WeChat để trả tiền và kết bạn.',
+    exampleSentence: {
+      hanzi: '我用微信支付。',
+      pinyin: 'Wǒ yòng Wēixìn zhīfù.',
+      meaning: 'Tôi thanh toán bằng WeChat.'
+    }
+  },
+  zhifubao: {
+    id: 'zhifubao',
+    hanzi: '支付宝',
+    pinyin: 'Zhīfùbǎo',
+    hanViet: 'Chi phó bảo',
+    meaning: 'Alipay (Ví điện tử)',
+    tonePattern: [1, 4, 3],
+    radicals: [
+      { char: '亻', name: 'Nhân đứng', meaning: 'Người' },
+      { char: '宀', name: 'Miên', meaning: 'Mái nhà' }
+    ],
+    memoryTip: '支付 (chi phó = thanh toán) + 宝 (bảo = bảo bối).',
+    exampleSentence: {
+      hanzi: '可以用支付宝吗？',
+      pinyin: 'Kěyǐ yòng Zhīfùbǎo ma?',
+      meaning: 'Có thể dùng Alipay không?'
+    }
+  },
+  saoyisao: {
+    id: 'saoyisao',
+    hanzi: '扫一扫',
+    pinyin: 'sǎo yì sǎo',
+    hanViet: 'Tảo nhất tảo',
+    meaning: 'Quét mã (QR)',
+    tonePattern: [3, 4, 3],
+    radicals: [
+      { char: '扌', name: 'Thủ', meaning: 'Bàn tay' }
+    ],
+    memoryTip: 'Chữ 扫 (tảo = quét) có bộ Thủ (扌 - tay). Dùng khi quét mã QR thanh toán hoặc kết bạn.',
+    exampleSentence: {
+      hanzi: '请扫一扫这个二维码。',
+      pinyin: 'Qǐng sǎo yì sǎo zhège èrwéimǎ.',
+      meaning: 'Vui lòng quét mã QR này.'
+    }
+  },
+  xianjin: {
+    id: 'xianjin',
+    hanzi: '现金',
+    pinyin: 'xiànjīn',
+    hanViet: 'Hiện kim',
+    meaning: 'Tiền mặt',
+    tonePattern: [4, 1],
+    radicals: [
+      { char: '王', name: 'Ngọc', meaning: 'Ngọc quý' },
+      { char: '金', name: 'Kim', meaning: 'Vàng / Tiền' }
+    ],
+    memoryTip: 'Âm Hán-Việt chính là "Hiện kim" (tiền mặt).',
+    exampleSentence: {
+      hanzi: '不好意思，我只有现金。',
+      pinyin: 'Bù hǎoyìsi, wǒ zhǐyǒu xiànjīn.',
+      meaning: 'Ngại quá, tôi chỉ có tiền mặt thôi.'
+    }
+  },
+  kuaidi: {
+    id: 'kuaidi',
+    hanzi: '快递',
+    pinyin: 'kuàidì',
+    hanViet: 'Khoái đệ',
+    meaning: 'Chuyển phát nhanh / Hàng ship',
+    tonePattern: [4, 4],
+    radicals: [
+      { char: '忄', name: 'Tâm đứng', meaning: 'Nhanh/Tâm' },
+      { char: '辶', name: 'Sước', meaning: 'Di chuyển' }
+    ],
+    memoryTip: '快 (khoái = nhanh) + 递 (đệ = chuyển giao). Shipper gọi điện thường nói câu đầu tiên là 快递!',
+    exampleSentence: {
+      hanzi: '你的快递到了。',
+      pinyin: 'Nǐ de kuàidì dào le.',
+      meaning: 'Hàng ship của bạn tới rồi.'
+    }
+  },
+  waimai: {
+    id: 'waimai',
+    hanzi: '外卖',
+    pinyin: 'wàimài',
+    hanViet: 'Ngoại mại',
+    meaning: 'Đồ ăn đặt giao (GrabFood/Ship đồ ăn)',
+    tonePattern: [4, 4],
+    radicals: [
+      { char: '夕', name: 'Tịch', meaning: 'Ngoài/Tối' },
+      { char: '十', name: 'Thập', meaning: 'Bán buôn' }
+    ],
+    memoryTip: '外 (ngoại = bên ngoài) + 卖 (mại = bán). Đặt đồ ăn giao tận nơi gọi là 点外卖 (diǎn wàimài).',
+    exampleSentence: {
+      hanzi: '今天中午我们点外卖吧。',
+      pinyin: 'Jīntiān zhōngwǔ wǒmen diǎn wàimài ba.',
+      meaning: 'Trưa nay tụi mình đặt đồ ăn ship nhé.'
+    }
+  },
+  dianhua: {
+    id: 'dianhua',
+    hanzi: '电话',
+    pinyin: 'diànhuà',
+    hanViet: 'Điện thoại',
+    meaning: 'Điện thoại / Số điện thoại',
+    tonePattern: [4, 4],
+    radicals: [
+      { char: '电', name: 'Điện', meaning: 'Điện' },
+      { char: '讠', name: 'Ngôn', meaning: 'Lời nói' }
+    ],
+    memoryTip: 'Âm Hán-Việt chính là "Điện thoại"!',
+    exampleSentence: {
+      hanzi: '你的电话号码是多少？',
+      pinyin: 'Nǐ de diànhuà hàomǎ shì duōshao?',
+      meaning: 'Số điện thoại của bạn là bao nhiêu?'
+    }
+  },
+  daole: {
+    id: 'daole',
+    hanzi: '到了',
+    pinyin: 'dào le',
+    hanViet: 'Đáo liễu',
+    meaning: 'Đến nơi rồi / Tới rồi',
+    tonePattern: [4, 0],
+    radicals: [
+      { char: '刂', name: 'Đao đứng', meaning: 'Con dao' }
+    ],
+    memoryTip: '到 (đáo = đến) + 了 (rồi). Báo cho shipper hoặc bạn bè: 我到了 (Tôi tới rồi!).',
+    exampleSentence: {
+      hanzi: '我已经到楼下了。',
+      pinyin: 'Wǒ yǐjīng dào lóuxià le.',
+      meaning: 'Tôi đã xuống dưới tòa nhà rồi.'
+    }
+  },
+  chaoshi: {
+    id: 'chaoshi',
+    hanzi: '超市',
+    pinyin: 'chāoshì',
+    hanViet: 'Siêu thị',
+    meaning: 'Siêu thị',
+    tonePattern: [1, 4],
+    radicals: [
+      { char: '走', name: 'Tẩu', meaning: 'Đi' },
+      { char: '巾', name: 'Cân', meaning: 'Chợ/Khăn' }
+    ],
+    memoryTip: 'Âm Hán-Việt chính là "Siêu thị" (超 = siêu, 市 = thị).',
+    exampleSentence: {
+      hanzi: '附近有超市吗？',
+      pinyin: 'Fùjìn yǒu chāoshì ma?',
+      meaning: 'Gần đây có siêu thị không?'
+    }
+  },
+  shuiguo: {
+    id: 'shuiguo',
+    hanzi: '水果',
+    pinyin: 'shuǐguǒ',
+    hanViet: 'Thủy quả',
+    meaning: 'Trái cây / Hoa quả',
+    tonePattern: [3, 3],
+    radicals: [
+      { char: '水', name: 'Thủy', meaning: 'Nước' },
+      { char: '木', name: 'Mộc', meaning: 'Cây' }
+    ],
+    memoryTip: '水 (nước) + 果 (quả trên cây 木): trái cây mọng nước!',
+    exampleSentence: {
+      hanzi: '我想买点水果。',
+      pinyin: 'Wǒ xiǎng mǎi diǎn shuǐguǒ.',
+      meaning: 'Tôi muốn mua ít trái cây.'
+    }
+  },
+  daizi: {
+    id: 'daizi',
+    hanzi: '袋子',
+    pinyin: 'dàizi',
+    hanViet: 'Đại tử',
+    meaning: 'Túi / Bao bì đựng đồ',
+    tonePattern: [4, 0],
+    radicals: [
+      { char: '衣', name: 'Y', meaning: 'Vải vóc' }
+    ],
+    memoryTip: 'Chữ 袋 có bộ Y (衣 - vải) bên dưới. Nhân viên siêu thị hay hỏi: 要袋子吗？(Có lấy túi không?)',
+    exampleSentence: {
+      hanzi: '请给我一个袋子。',
+      pinyin: 'Qǐng gěi wǒ yí gè dàizi.',
+      meaning: 'Làm ơn cho tôi một cái túi.'
+    }
+  },
+  jiudian: {
+    id: 'jiudian',
+    hanzi: '酒店',
+    pinyin: 'jiǔdiàn',
+    hanViet: 'Tửu điếm',
+    meaning: 'Khách sạn',
+    tonePattern: [3, 4],
+    radicals: [
+      { char: '氵', name: 'Thủy', meaning: 'Nước/Rượu' },
+      { char: '广', name: 'Nghiễm', meaning: 'Mái nhà' }
+    ],
+    memoryTip: 'Hán-Việt là "Tửu điếm" — ngày nay dùng phổ biến nhất để chỉ Khách sạn.',
+    exampleSentence: {
+      hanzi: '我订了这家酒店。',
+      pinyin: 'Wǒ dìng le zhè jiā jiǔdiàn.',
+      meaning: 'Tôi đã đặt khách sạn này.'
+    }
+  },
+  fangjian: {
+    id: 'fangjian',
+    hanzi: '房间',
+    pinyin: 'fángjiān',
+    hanViet: 'Phòng gian',
+    meaning: 'Phòng (khách sạn/phòng ngủ)',
+    tonePattern: [2, 1],
+    radicals: [
+      { char: '户', name: 'Hộ', meaning: 'Cửa nhà' },
+      { char: '日', name: 'Nhật', meaning: 'Ánh nắng' }
+    ],
+    memoryTip: '房 (phòng) + 间 (gian). Check-in hay hỏi: 我的房间是几号？(Phòng của tôi số mấy?)',
+    exampleSentence: {
+      hanzi: '这个房间很干净。',
+      pinyin: 'Zhège fángjiān hěn gānjìng.',
+      meaning: 'Căn phòng này rất sạch sẽ.'
+    }
+  },
+  mima: {
+    id: 'mima',
+    hanzi: '密码',
+    pinyin: 'mìmǎ',
+    hanViet: 'Mật mã',
+    meaning: 'Mật khẩu (Wifi / Khóa cửa)',
+    tonePattern: [4, 3],
+    radicals: [
+      { char: '宀', name: 'Miên', meaning: 'Mái nhà' },
+      { char: '石', name: 'Thạch', meaning: 'Đá' }
+    ],
+    memoryTip: 'Âm Hán-Việt chính là "Mật mã"! Hỏi Wifi ở quán/khách sạn: Wifi密码是多少？',
+    exampleSentence: {
+      hanzi: '请问，Wifi密码是多少？',
+      pinyin: 'Qǐngwèn, Wifi mìmǎ shì duōshao?',
+      meaning: 'Xin hỏi, mật khẩu Wifi là gì ạ?'
+    }
+  },
+  chuzuche: {
+    id: 'chuzuche',
+    hanzi: '出租车',
+    pinyin: 'chūzūchē',
+    hanViet: 'Xuất tô xa',
+    meaning: 'Xe Taxi',
+    tonePattern: [1, 1, 1],
+    radicals: [
+      { char: '车', name: 'Xa', meaning: 'Xe cộ' }
+    ],
+    memoryTip: '出租 (cho thuê) + 车 (xe) = Xe taxi! (Cả 3 chữ đều đọc thanh 1 ngang cao).',
+    exampleSentence: {
+      hanzi: '我们打出租车去吧。',
+      pinyin: 'Wǒmen dǎ chūzūchē qù ba.',
+      meaning: 'Tụi mình bắt taxi đi nhé.'
+    }
+  },
+  jichang: {
+    id: 'jichang',
+    hanzi: '机场',
+    pinyin: 'jīchǎng',
+    hanViet: 'Cơ trường',
+    meaning: 'Sân bay',
+    tonePattern: [1, 3],
+    radicals: [
+      { char: '木', name: 'Mộc', meaning: 'Gỗ/Máy móc' },
+      { char: '土', name: 'Thổ', meaning: 'Bãi đất rộng' }
+    ],
+    memoryTip: '飞机 (phi cơ = máy bay) + 场 (bãi đất) = 机场 (Sân bay).',
+    exampleSentence: {
+      hanzi: '师傅，我去机场。',
+      pinyin: 'Shīfu, wǒ qù jīchǎng.',
+      meaning: 'Bác tài ơi, tôi đi sân bay.'
+    }
+  },
+  kuaiyidian: {
+    id: 'kuaiyidian',
+    hanzi: '快一点',
+    pinyin: 'kuài yìdiǎn',
+    hanViet: 'Khoái nhất điểm',
+    meaning: 'Nhanh một chút',
+    tonePattern: [4, 4, 3],
+    radicals: [
+      { char: '忄', name: 'Tâm đứng', meaning: 'Tâm trạng' },
+      { char: '灬', name: 'Hỏa', meaning: 'Lửa' }
+    ],
+    memoryTip: '快 (nhanh) + 一点 (một chút). Ngược lại với "chậm một chút": 慢一点 (màn yìdiǎn).',
+    exampleSentence: {
+      hanzi: '麻烦开快一点，我赶时间。',
+      pinyin: 'Máfan kāi kuài yìdiǎn, wǒ gǎn shíjiān.',
+      meaning: 'Phiền bác chạy nhanh chút ạ, tôi đang vội.'
+    }
   }
 };
 
@@ -834,6 +1289,321 @@ export const LESSONS: Lesson[] = [
         options: ['Nhật 日 (mặt trời) + Nguyệt 月 (mặt trăng)', 'Nhân 亻 + Khẩu 口', 'Thảo 艹 + Mễ 米', 'Thổ 土 + Hỏa 火'],
         correctAnswer: 'Nhật 日 (mặt trời) + Nguyệt 月 (mặt trăng)',
         explanation: 'Mặt trời và mặt trăng cùng tỏa sáng -> 明 (Minh = sáng, ngày mai).'
+      }
+    ]
+  },
+  {
+    id: 'lesson-9',
+    stageId: 3,
+    order: 9,
+    title: 'Xin lỗi & Thời tiết',
+    subtitle: 'Ứng xử lịch sự và trò chuyện về nắng mưa',
+    durationMinutes: 4,
+    xpReward: 55,
+    icon: '🌦️',
+    situationTitle: 'Đến muộn vì trời mưa',
+    situationContext: 'Bạn bị trễ hẹn vì trời đổ mưa, hãy nói lời xin lỗi và nhắc đến thời tiết nhé.',
+    dialogue: [
+      { speaker: 'A', speakerName: 'Bạn', hanzi: '对不起，今天下雨了！', pinyin: 'Duìbuqǐ, jīntiān xià yǔ le!', meaning: 'Xin lỗi, hôm nay trời mưa rồi!' },
+      { speaker: 'B', speakerName: 'Tiểu Lan', hanzi: '没关系！外面很热吗？', pinyin: 'Méi guānxi! Wàimiàn hěn rè ma?', meaning: 'Không sao đâu! Bên ngoài nóng lắm không?' }
+    ],
+    vocabIds: ['duibuqi', 'meiguanxi', 'tianqi', 'henre', 'xiayu'],
+    writeTargetHanzi: ['雨', '气'],
+    quizzes: [
+      {
+        id: 'q9-1',
+        type: 'listen_choose',
+        prompt: 'Nghe và chọn nghĩa đúng:',
+        audioText: '对不起',
+        options: ['Cảm ơn', 'Xin lỗi', 'Không sao đâu', 'Trời mưa'],
+        correctAnswer: 'Xin lỗi',
+        explanation: '对不起 (duìbuqǐ) là câu xin lỗi phổ biến nhất.'
+      },
+      {
+        id: 'q9-2',
+        type: 'meaning_choose',
+        prompt: 'Khi bạn mình nói "对不起", bạn đáp lại thế nào cho tự nhiên?',
+        options: ['没关系 (méi guānxi)', '多少钱 (duōshao qián)', '太贵了 (tài guì le)', '买单 (mǎidān)'],
+        correctAnswer: '没关系 (méi guānxi)',
+        explanation: '没关系 (méi guānxi) = Không sao đâu.'
+      },
+      {
+        id: 'q9-3',
+        type: 'sentence_build',
+        prompt: 'Ghép câu: "Hôm nay thời tiết rất nóng"',
+        tiles: ['很热', '今天', '天气', '下雨'],
+        correctAnswer: '今天 天气 很热',
+        explanation: '今天 (Hôm nay) + 天气 (thời tiết) + 很热 (rất nóng).'
+      }
+    ]
+  },
+  {
+    id: 'lesson-10',
+    stageId: 3,
+    order: 10,
+    title: 'Sức khỏe & Nghỉ ngơi',
+    subtitle: 'Hỏi thăm bạn bè và dặn dò nghỉ ngơi',
+    durationMinutes: 4,
+    xpReward: 60,
+    icon: '💤',
+    situationTitle: 'Hỏi thăm cuối ngày',
+    situationContext: 'Sau một ngày làm việc dài, bạn hỏi thăm sức khỏe đồng nghiệp và chúc nghỉ ngơi.',
+    dialogue: [
+      { speaker: 'A', speakerName: 'Bạn', hanzi: '今天工作很累吗？', pinyin: 'Jīntiān gōngzuò hěn lèi ma?', meaning: 'Hôm nay làm việc có mệt lắm không?' },
+      { speaker: 'B', speakerName: 'Minh', hanzi: '有点累，我要休息了。', pinyin: 'Yǒudiǎn lèi, wǒ yào xiūxi le.', meaning: 'Hơi mệt chút, mình đi nghỉ đây.' }
+    ],
+    vocabIds: ['shenti', 'henlei', 'xiuxi'],
+    writeTargetHanzi: ['休', '累'],
+    quizzes: [
+      {
+        id: 'q10-1',
+        type: 'listen_choose',
+        prompt: 'Nghe và chọn nghĩa đúng:',
+        audioText: '休息',
+        options: ['Làm việc', 'Nghỉ ngơi', 'Tính tiền', 'Trời mưa'],
+        correctAnswer: 'Nghỉ ngơi',
+        explanation: '休息 (xiūxi) nghĩa là Nghỉ ngơi.'
+      },
+      {
+        id: 'q10-2',
+        type: 'meaning_choose',
+        prompt: 'Chữ 休 (nghỉ ngơi) được ghép từ hai bộ nào?',
+        options: ['Nhân 亻 (người) + Mộc 木 (cây)', 'Khẩu 口 + Thủy 氵', 'Nhật 日 + Nguyệt 月', 'Nữ 女 + Tử 子'],
+        correctAnswer: 'Nhân 亻 (người) + Mộc 木 (cây)',
+        explanation: 'Người dựa vào gốc cây để nghỉ ngơi -> 休 (Hưu = nghỉ).'
+      },
+      {
+        id: 'q10-3',
+        type: 'sentence_build',
+        prompt: 'Ghép câu: "Tôi rất mệt"',
+        tiles: ['很累', '我', '休息'],
+        correctAnswer: '我 很累',
+        explanation: '我 (Tôi) + 很累 (rất mệt).'
+      }
+    ]
+  },
+  {
+    id: 'lesson-11',
+    stageId: 4,
+    order: 11,
+    title: 'Thanh toán QR & Ví điện tử',
+    subtitle: 'Trả tiền bằng WeChat, Alipay hoặc tiền mặt',
+    durationMinutes: 5,
+    xpReward: 65,
+    icon: '📱',
+    situationTitle: 'Quét mã tại quầy thu ngân',
+    situationContext: 'Bạn mua đồ xong và muốn hỏi quét mã bằng WeChat hay Alipay.',
+    dialogue: [
+      { speaker: 'A', speakerName: 'Thu ngân', hanzi: '请扫一扫这个二维码。', pinyin: 'Qǐng sǎo yì sǎo zhège èrwéimǎ.', meaning: 'Vui lòng quét mã QR này ạ.' },
+      { speaker: 'B', speakerName: 'Bạn', hanzi: '用微信还是支付宝？我有现金。', pinyin: 'Yòng Wēixìn háishi Zhīfùbǎo? Wǒ yǒu xiànjīn.', meaning: 'Dùng WeChat hay Alipay? Tôi có tiền mặt.' }
+    ],
+    vocabIds: ['weixin', 'zhifubao', 'saoyisao', 'xianjin'],
+    writeTargetHanzi: ['扫', '信'],
+    quizzes: [
+      {
+        id: 'q11-1',
+        type: 'listen_choose',
+        prompt: 'Nghe và chọn hành động đúng:',
+        audioText: '扫一扫',
+        options: ['Tính tiền mặt', 'Quét mã QR', 'Gọi điện thoại', 'Đi bên trái'],
+        correctAnswer: 'Quét mã QR',
+        explanation: '扫一扫 (sǎo yì sǎo) là Quét mã QR.'
+      },
+      {
+        id: 'q11-2',
+        type: 'meaning_choose',
+        prompt: 'Từ nào có âm Hán-Việt là "Hiện kim" (Tiền mặt)?',
+        options: ['现金 (xiànjīn)', '微信 (Wēixìn)', '支付宝 (Zhīfùbǎo)', '奶茶 (nǎichá)'],
+        correctAnswer: '现金 (xiànjīn)',
+        explanation: '现 (hiện) + 金 (kim) = Tiền mặt.'
+      },
+      {
+        id: 'q11-3',
+        type: 'sentence_build',
+        prompt: 'Ghép câu: "Quét mã có được không?"',
+        tiles: ['可以吗', '扫一扫', '现金'],
+        correctAnswer: '扫一扫 可以吗',
+        explanation: '扫一扫 (Quét mã) + 可以吗 (có được không?).'
+      }
+    ]
+  },
+  {
+    id: 'lesson-12',
+    stageId: 4,
+    order: 12,
+    title: 'Nhận hàng & Gọi Shipper',
+    subtitle: 'Nghe điện thoại giao hàng và đặt đồ ăn',
+    durationMinutes: 5,
+    xpReward: 65,
+    icon: '📦',
+    situationTitle: 'Shipper gọi điện giao hàng',
+    situationContext: 'Shipper gọi báo hàng chuyển phát nhanh đã tới dưới sảnh.',
+    dialogue: [
+      { speaker: 'A', speakerName: 'Shipper', hanzi: '你好，你的快递到了！', pinyin: 'Nǐ hǎo, nǐ de kuàidì dào le!', meaning: 'Chào bạn, hàng chuyển phát nhanh của bạn tới rồi!' },
+      { speaker: 'B', speakerName: 'Bạn', hanzi: '好的，我到了！谢谢。', pinyin: 'Hǎo de, wǒ dào le! Xièxie.', meaning: 'Vâng, tôi xuống tới rồi! Cảm ơn.' }
+    ],
+    vocabIds: ['kuaidi', 'waimai', 'dianhua', 'daole'],
+    writeTargetHanzi: ['电', '到'],
+    quizzes: [
+      {
+        id: 'q12-1',
+        type: 'listen_choose',
+        prompt: 'Nghe và chọn nghĩa đúng:',
+        audioText: '外卖',
+        options: ['Đồ ăn đặt giao', 'Tiền mặt', 'Siêu thị', 'Sân bay'],
+        correctAnswer: 'Đồ ăn đặt giao',
+        explanation: '外卖 (wàimài) là đồ ăn đặt giao tận nơi.'
+      },
+      {
+        id: 'q12-2',
+        type: 'meaning_choose',
+        prompt: 'Khi muốn báo "Tôi tới nơi rồi!", bạn nói:',
+        options: ['我到了 (wǒ dào le)', '我叫... (wǒ jiào)', '很累 (hěn lèi)', '太贵了 (tài guì le)'],
+        correctAnswer: '我到了 (wǒ dào le)',
+        explanation: '到 (đáo = đến) + 了 (rồi).'
+      },
+      {
+        id: 'q12-3',
+        type: 'sentence_build',
+        prompt: 'Ghép câu: "Xin chào, tôi tới rồi!"',
+        tiles: ['到了', '你好', '我', '快递'],
+        correctAnswer: '你好 我 到了',
+        explanation: '你好 (Xin chào) + 我到了 (Tôi tới rồi).'
+      }
+    ]
+  },
+  {
+    id: 'lesson-13',
+    stageId: 4,
+    order: 13,
+    title: 'Đi siêu thị & Mua trái cây',
+    subtitle: 'Tìm siêu thị, mua hoa quả và xin túi đựng',
+    durationMinutes: 4,
+    xpReward: 70,
+    icon: '🛒',
+    situationTitle: 'Mua sắm ở siêu thị gần nhà',
+    situationContext: 'Bạn vào siêu thị mua ít trái cây và xin thêm một chiếc túi đựng.',
+    dialogue: [
+      { speaker: 'A', speakerName: 'Bạn', hanzi: '我要买水果，这个多少钱？', pinyin: 'Wǒ yào mǎi shuǐguǒ, zhège duōshao qián?', meaning: 'Tôi muốn mua trái cây, cái này bao nhiêu tiền?' },
+      { speaker: 'B', speakerName: 'Thu ngân', hanzi: '二十块。要袋子吗？', pinyin: 'Èrshí kuài. Yào dàizi ma?', meaning: 'Hai mươi tệ. Có lấy túi không ạ?' }
+    ],
+    vocabIds: ['chaoshi', 'shuiguo', 'daizi'],
+    writeTargetHanzi: ['水', '果'],
+    quizzes: [
+      {
+        id: 'q13-1',
+        type: 'listen_choose',
+        prompt: 'Nghe và chọn nghĩa đúng:',
+        audioText: '水果',
+        options: ['Siêu thị', 'Trái cây', 'Túi đựng', 'Khách sạn'],
+        correctAnswer: 'Trái cây',
+        explanation: '水 (nước) + 果 (quả) = 水果 (Trái cây).'
+      },
+      {
+        id: 'q13-2',
+        type: 'meaning_choose',
+        prompt: 'Nhân viên hỏi "要袋子吗？" là đang hỏi gì?',
+        options: ['Bạn có lấy túi đựng không?', 'Bạn có dùng WeChat không?', 'Bạn đi đâu?', 'Mấy giờ rồi?'],
+        correctAnswer: 'Bạn có lấy túi đựng không?',
+        explanation: '袋子 (dàizi) nghĩa là cái túi/bao bì.'
+      },
+      {
+        id: 'q13-3',
+        type: 'sentence_build',
+        prompt: 'Ghép câu: "Tôi muốn túi đựng"',
+        tiles: ['袋子', '我要', '水果'],
+        correctAnswer: '我要 袋子',
+        explanation: '我要 (Tôi muốn) + 袋子 (túi đựng).'
+      }
+    ]
+  },
+  {
+    id: 'lesson-14',
+    stageId: 4,
+    order: 14,
+    title: 'Khách sạn & Hỏi mật khẩu Wifi',
+    subtitle: 'Nhận phòng và hỏi mật khẩu kết nối mạng',
+    durationMinutes: 5,
+    xpReward: 70,
+    icon: '🏨',
+    situationTitle: 'Check-in tại lễ tân',
+    situationContext: 'Bạn nhận phòng khách sạn và hỏi lễ tân mật khẩu Wifi.',
+    dialogue: [
+      { speaker: 'A', speakerName: 'Bạn', hanzi: '你好，这是我的房间吗？', pinyin: 'Nǐ hǎo, zhè shì wǒ de fángjiān ma?', meaning: 'Chào bạn, đây là phòng của tôi phải không?' },
+      { speaker: 'B', speakerName: 'Lễ tân', hanzi: '是的，酒店Wifi密码是8888。', pinyin: 'Shì de, jiǔdiàn Wifi mìmǎ shì 8888.', meaning: 'Vâng, mật khẩu Wifi khách sạn là 8888.' }
+    ],
+    vocabIds: ['jiudian', 'fangjian', 'mima'],
+    writeTargetHanzi: ['房', '店'],
+    quizzes: [
+      {
+        id: 'q14-1',
+        type: 'listen_choose',
+        prompt: 'Nghe và chọn nghĩa đúng:',
+        audioText: '密码',
+        options: ['Khách sạn', 'Căn phòng', 'Mật khẩu', 'Xe taxi'],
+        correctAnswer: 'Mật khẩu',
+        explanation: '密码 (mìmǎ) có âm Hán-Việt là Mật mã (Mật khẩu).'
+      },
+      {
+        id: 'q14-2',
+        type: 'meaning_choose',
+        prompt: 'Từ nào chỉ "Khách sạn" trong tiếng Trung hiện đại?',
+        options: ['酒店 (jiǔdiàn)', '超市 (chāoshì)', '快递 (kuàidì)', '菜单 (càidān)'],
+        correctAnswer: '酒店 (jiǔdiàn)',
+        explanation: '酒店 (Tửu điếm) là từ thông dụng nhất để chỉ Khách sạn.'
+      },
+      {
+        id: 'q14-3',
+        type: 'sentence_build',
+        prompt: 'Ghép câu: "Mật khẩu bao nhiêu?"',
+        tiles: ['密码', '多少', '酒店'],
+        correctAnswer: '密码 多少',
+        explanation: '密码 (Mật khẩu) + 多少 (bao nhiêu).'
+      }
+    ]
+  },
+  {
+    id: 'lesson-15',
+    stageId: 4,
+    order: 15,
+    title: 'Gọi Taxi & Ra sân bay',
+    subtitle: 'Báo điểm đến và nhờ tài xế chạy nhanh hơn',
+    durationMinutes: 5,
+    xpReward: 75,
+    icon: '🚕',
+    situationTitle: 'Trên đường ra sân bay',
+    situationContext: 'Bạn lên xe taxi, báo bác tài đi sân bay và nhờ chạy nhanh một chút vì sắp trễ giờ.',
+    dialogue: [
+      { speaker: 'A', speakerName: 'Bạn', hanzi: '你好，我去机场！', pinyin: 'Nǐ hǎo, wǒ qù jīchǎng!', meaning: 'Chào bác, tôi đi sân bay!' },
+      { speaker: 'A', speakerName: 'Bạn', hanzi: '请快一点，谢谢！', pinyin: 'Qǐng kuài yìdiǎn, xièxie!', meaning: 'Làm ơn nhanh một chút ạ, cảm ơn!' }
+    ],
+    vocabIds: ['chuzuche', 'jichang', 'kuaiyidian'],
+    writeTargetHanzi: ['车', '快'],
+    quizzes: [
+      {
+        id: 'q15-1',
+        type: 'listen_choose',
+        prompt: 'Nghe và chọn địa điểm đúng:',
+        audioText: '机场',
+        options: ['Siêu thị', 'Sân bay', 'Khách sạn', 'Nhà hàng'],
+        correctAnswer: 'Sân bay',
+        explanation: '机场 (jīchǎng) = Sân bay (Cơ trường).'
+      },
+      {
+        id: 'q15-2',
+        type: 'meaning_choose',
+        prompt: 'Muốn nhờ bác tài xế chạy "Nhanh một chút", bạn nói:',
+        options: ['快一点 (kuài yìdiǎn)', '便宜一点 (piányi yìdiǎn)', '少糖 (shǎo táng)', '左边 (zuǒbiān)'],
+        correctAnswer: '快一点 (kuài yìdiǎn)',
+        explanation: '快 (nhanh) + 一点 (một chút).'
+      },
+      {
+        id: 'q15-3',
+        type: 'sentence_build',
+        prompt: 'Ghép câu: "Tôi đi sân bay, nhanh một chút!"',
+        tiles: ['机场', '快一点', '我', '去'],
+        correctAnswer: '我 去 机场 快一点',
+        explanation: '我去机场 (Tôi đi sân bay) + 快一点 (nhanh chút).'
       }
     ]
   }

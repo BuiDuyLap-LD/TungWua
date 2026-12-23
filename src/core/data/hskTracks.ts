@@ -20,7 +20,7 @@ export const HSK_TRACKS: HskTrackInfo[] = [
     vocabTarget: '~150 từ',
     recommendedPinyin: true,
     isContentReady: true,
-    priorityStageIds: [1, 2],
+    priorityStageIds: [1, 2, 3, 4],
     outcome: 'Đọc chuẩn Pinyin & 4 thanh điệu, chào hỏi, hỏi giá, gọi món ăn đơn giản.',
     milestones: [
       'Phá băng 4 thanh điệu & 20 nét cơ bản',
@@ -35,7 +35,7 @@ export const HSK_TRACKS: HskTrackInfo[] = [
     vocabTarget: '~300 từ',
     recommendedPinyin: true,
     isContentReady: true,
-    priorityStageIds: [2, 3],
+    priorityStageIds: [2, 3, 4, 1],
     outcome: 'Đi lại, hỏi đường, mặc cả mua sắm, hẹn lịch và trò chuyện sinh hoạt hằng ngày.',
     milestones: [
       'Phản xạ hội thoại ăn uống & đi lại',
@@ -50,7 +50,7 @@ export const HSK_TRACKS: HskTrackInfo[] = [
     vocabTarget: '~600 từ',
     recommendedPinyin: false,
     isContentReady: false,
-    priorityStageIds: [3, 2, 1],
+    priorityStageIds: [4, 3, 2, 1],
     outcome: 'Đọc mặt chữ Hán không cần Pinyin, tự tin du lịch và giao tiếp công việc cơ bản.',
     milestones: [
       'Tắt Pinyin để đọc trực tiếp Hán tự',
@@ -65,7 +65,7 @@ export const HSK_TRACKS: HskTrackInfo[] = [
     vocabTarget: '~1.200 từ',
     recommendedPinyin: false,
     isContentReady: false,
-    priorityStageIds: [3, 2, 1],
+    priorityStageIds: [4, 3, 2, 1],
     outcome: 'Thảo luận chủ đề xã hội, phỏng vấn xin việc văn phòng và đủ chuẩn học bổng đại học.',
     milestones: [
       'Nắm 1.200 từ & cấu trúc câu phức',
@@ -80,7 +80,7 @@ export const HSK_TRACKS: HskTrackInfo[] = [
     vocabTarget: '~2.500 từ',
     recommendedPinyin: false,
     isContentReady: false,
-    priorityStageIds: [3, 2, 1],
+    priorityStageIds: [4, 3, 2, 1],
     outcome: 'Đọc báo chí, xem phim không cần phụ đề nhiều và làm việc chuyên môn bằng tiếng Trung.',
     milestones: [
       'Làm chủ 2.500 từ & cụm từ cố định',
@@ -95,7 +95,7 @@ export const HSK_TRACKS: HskTrackInfo[] = [
     vocabTarget: '~5.000+ từ',
     recommendedPinyin: false,
     isContentReady: false,
-    priorityStageIds: [3, 2, 1],
+    priorityStageIds: [4, 3, 2, 1],
     outcome: 'Hiểu sắc thái ẩn ý, thành ngữ và giao tiếp lưu loát như người bản xứ.',
     milestones: [
       'Tích lũy 5.000+ từ vựng & thành ngữ',
